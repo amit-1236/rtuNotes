@@ -93,12 +93,6 @@ export default function Home() {
         </Link>
       </section>
 
-      <section>
-        <Link to="/gate" className="btn">
-          GATE Resources
-        </Link>
-      </section>
-
       <section className="home-section">
         <div className="section-head">
           <div>
@@ -112,6 +106,22 @@ export default function Home() {
           </Link>
         </div>
         <YearCards />
+      </section>
+
+      <section className="gate-promo" aria-labelledby="gate-promo-title">
+        <div className="gate-promo-copy">
+          <span className="gate-eyebrow">YOUR GATE 2027 STARTS HERE</span>
+          <h2 id="gate-promo-title">One syllabus. One clear path. <span className="grad">Your next big goal.</span></h2>
+          <p>Explore the complete GATE Computer Science syllabus, break it down subject by subject, and plan your preparation with confidence.</p>
+          <Link to="/gate" className="btn">Explore GATE CS syllabus <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className="gate-promo-art" aria-hidden="true">
+          <div className="gate-orbit orbit-one" />
+          <div className="gate-orbit orbit-two" />
+          <div className="gate-promo-core">GATE<br /><strong>’27</strong></div>
+          <span className="gate-float gate-float-top">10 CS subjects</span>
+          <span className="gate-float gate-float-bottom">Your prep, organized</span>
+        </div>
       </section>
 
       <section className="home-section">
