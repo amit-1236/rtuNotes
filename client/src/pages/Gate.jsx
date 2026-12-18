@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import GateResource from "./GateResource";
 
 const SUBJECTS = [
   {
@@ -75,7 +76,7 @@ export default function Gate() {
             ))}
           </div>
         </details>
-
+        <GateResource />
 
 
         <p className="gate-source">Syllabus source: <a href="https://gate2027.iitm.ac.in/exam_papers_and_syllabus" target="_blank" rel="noreferrer">Official GATE 2027 website, IIT Madras ↗</a>. General Aptitude is common to all papers (15 marks).</p>

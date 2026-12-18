@@ -108,6 +108,12 @@ export default function Home() {
         <YearCards />
       </section>
 
+
+      <div>
+        <h2 className="section-title">GATE <span className="grad">Resources</span></h2>
+        <p className="muted">All resources for GATE CS in one place.</p>
+      </div>
+
       <section className="gate-promo" aria-labelledby="gate-promo-title">
         <div className="gate-promo-copy">
           <span className="gate-eyebrow">YOUR GATE 2027 STARTS HERE</span>

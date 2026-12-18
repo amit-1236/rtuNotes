@@ -1,0 +1,789 @@
+{
+  "resources": [
+    {
+      "code": "OS",
+      "name": "Operating Systems",
+      "desc": "Processes, scheduling and memory",
+      "links": [
+        {
+          "label": "Lectures",
+          "url": "https://youtube.com/playlist?list=PLG9aCp4uE-s17rFjWM8KchGlffXgOzzVP&si=ZMitdCTm8l32csO1"
+        },
+        {
+          "label": "Revision & PYQs",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHixlIaarIXGPy-eggJQMxd_"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PLyqSpQzTE6M9SYI5RqwFYtFYab94gJpWk"
+        },
+        {
+          "label": "GATE Overflow | Operating Systems | Test 1",
+          "url": "https://gateoverflow.in/exam/32/go2017-os-1"
+        },
+        {
+          "label": "Operating Systems · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/148/operating-systems-gate2020-previous-gate-2"
+        }
+      ]
+    },
+    {
+      "code": "COA",
+      "name": "Computer Organization & Architecture",
+      "desc": "Instructions, pipelines and caches",
+      "links": [
+        {
+          "label": "Lectures",
+          "url": "https://www.youtube.com/playlist?list=PLG9aCp4uE-s0xddCBjwMDnEVyc523WbA2"
+        },
+        {
+          "label": "Revision & PYQs",
+          "url": "https://www.youtube.com/playlist?list=PLG9aCp4uE-s2qCKKu2XD3zDK-NFEvE91n"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PLgHucKw979AvcnTpPNZMZyORdL5HvTr9m"
+        },
+        {
+          "label": "High performance computing",
+          "url": "https://www.youtube.com/playlist?list=PL2F82ECDF8BB71B0C"
+        },
+        {
+          "label": "Test by Bikram | Computer Organization and Architecture | Test 1",
+          "url": "https://gateoverflow.in/exam/46/computer-architecture"
+        },
+        {
+          "label": "Test by Bikram | Computer Organization and Architecture | Test 2",
+          "url": "https://gateoverflow.in/exam/83/computer-architecture-2"
+        },
+        {
+          "label": "CO and Architecture · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/153/co-and-architecture-gate2020-previous-gate-1"
+        },
+        {
+          "label": "CO and Architecture · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/154/co-and-architecture-gate2020-previous-gate-2"
+        },
+        {
+          "label": "CO and Architecture · PYQs (3)",
+          "url": "https://gateoverflow.in/exam/168/co-and-architecture-gate2020-previous-gate-3"
+        },
+        {
+          "label": "CO and Architecture · PYQs (4)",
+          "url": "https://gateoverflow.in/exam/169/co-and-architecture-gate2020-previous-gate-4"
+        }
+      ]
+    },
+    {
+      "code": "CN",
+      "name": "Computer Networks",
+      "desc": "Routing, transport and protocols",
+      "links": [
+        {
+          "label": "Revision & PYQs",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHim3NUSNOb7ffyhaE5MSkmE"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PLbRMhDVUMngf-peFloB7kyiA40EptH1up"
+        },
+        {
+          "label": "Jim Kurose lectures",
+          "url": "https://www.youtube.com/@JimKurose/videos"
+        },
+        {
+          "label": "Test by Bikram | Computer Networks | Test 1",
+          "url": "https://gateoverflow.in/exam/49/computer-networks"
+        },
+        {
+          "label": "Computer Networks · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/143/computer-networks-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Computer Networks · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/144/computer-networks-gate2020-previous-gate-2"
+        }
+      ]
+    },
+    {
+      "code": "CD",
+      "name": "Compiler Design",
+      "desc": "Parsing, translation and optimization",
+      "links": [
+        {
+          "label": "Lectures",
+          "url": "https://www.youtube.com/playlist?list=PLEbnTDJUr_IcPtUXFy2b1sGRPsLFMghhS"
+        },
+        {
+          "label": "Code generation and optimization",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHj8kDhh1OCIzEha8qhzfe1f"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PL54i8TI-dREaHgsBFNalWnz-bC9CZkOBb"
+        },
+        {
+          "label": "Stanford Compilers · check audit access",
+          "url": "https://www.edx.org/learn/computer-science/stanford-university-compilers"
+        },
+        {
+          "label": "Parsing practice",
+          "url": "https://gateoverflow.in/exam/139/go2019-compiler1-parsing"
+        },
+        {
+          "label": "Compiler design practice",
+          "url": "https://gateoverflow.in/exam/47/compiler-design"
+        },
+        {
+          "label": "Compilers · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/151/compilers-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Compilers · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/152/compilers-gate2020-previous-gate-2"
+        },
+        {
+          "label": "Compilers · PYQs (3)",
+          "url": "https://gateoverflow.in/exam/167/compilers-gate2020-previous-gate-3"
+        }
+      ]
+    },
+    {
+      "code": "TOC",
+      "name": "Theory of Computation",
+      "desc": "Automata, grammars and decidability",
+      "links": [
+        {
+          "label": "Lectures",
+          "url": "https://www.youtube.com/playlist?list=PLC36xJgs4dxGvebewU4z2CZYo-8nB93E7"
+        },
+        {
+          "label": "Automata theory",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHhXeEdbXsi34ePvUjL8I-Q9"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PLbRMhDVUMngcwWkzVTm_kFH6JW4JCtAUM"
+        },
+        {
+          "label": "Test by Bikram | Theory of Computation | Test 1",
+          "url": "https://gateoverflow.in/exam/48/theory-of-computation"
+        },
+        {
+          "label": "Test by Bikram | Theory of Computation | Test 2",
+          "url": "https://gateoverflow.in/exam/84/theory-of-computation-test-2"
+        },
+        {
+          "label": "Theory of Computation - Previous GATE 1",
+          "url": "https://gateoverflow.in/exam/86/theory-of-computation-previous-gate-1"
+        },
+        {
+          "label": "Theory of Computation · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/149/theory-of-computation-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Theory of Computation · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/150/theory-of-computation-gate2020-previous-gate-2"
+        },
+        {
+          "label": "Theory of Computation · PYQs (3)",
+          "url": "https://gateoverflow.in/exam/170/theory-of-computation-gate2020-previous-gate-3"
+        },
+        {
+          "label": "Theory of Computation · PYQs (4)",
+          "url": "https://gateoverflow.in/exam/171/theory-of-computation-gate2020-previous-gate-4"
+        }
+      ]
+    },
+    {
+      "code": "C",
+      "name": "C Programming",
+      "desc": "Pointers, arrays and recursion",
+      "links": [
+        {
+          "label": "Lectures",
+          "url": "https://www.youtube.com/playlist?list=PLbE3-5DBkMUkATaUFgDIpBDbfnym0qvsQ"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2k6GwNhpgSHodGT8wfvgwu"
+        },
+        {
+          "label": "GATE Overflow | Programming | Test 1",
+          "url": "https://gateoverflow.in/exam/39/go2017-programming-1"
+        },
+        {
+          "label": "Test by Bikram | Programming | Test 2",
+          "url": "https://gateoverflow.in/exam/80/go_programming-test-2"
+        },
+        {
+          "label": "Programming · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/181/programming-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Programming · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/182/programming-gate2020-previous-gate-2"
+        }
+      ]
+    },
+    {
+      "code": "DS",
+      "name": "Data Structures",
+      "desc": "Stacks, trees and graphs",
+      "links": [
+        {
+          "label": "Lectures",
+          "url": "https://www.youtube.com/playlist?list=PLIC0AxWOdm5BvHpI_AtPqqjoADnSqcYgp"
+        },
+        {
+          "label": "Revision & PYQs",
+          "url": "https://www.youtube.com/playlist?list=PLG9aCp4uE-s3Rs4AjzG0VcXQCggmOJJ6W"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PLBF3763AF2E1C572F"
+        },
+        {
+          "label": "Test by Bikram | Data Structures | Test 2",
+          "url": "https://gateoverflow.in/exam/52/data-structure-set-2"
+        },
+        {
+          "label": "Data Structures · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/177/data-structures-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Data Structures · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/178/data-structures-gate2020-previous-gate-2"
+        },
+        {
+          "label": "Data Structures · PYQs (3)",
+          "url": "https://gateoverflow.in/exam/179/data-structures-gate2020-previous-gate-3"
+        },
+        {
+          "label": "Data Structures · PYQs (4)",
+          "url": "https://gateoverflow.in/exam/180/data-structures-gate2020-previous-gate-4"
+        }
+      ]
+    },
+    {
+      "code": "ALGO",
+      "name": "Algorithms",
+      "desc": "Design, complexity and graph algorithms",
+      "links": [
+        {
+          "label": "Lectures",
+          "url": "https://www.youtube.com/playlist?list=PLAXnLdrLnQpRcveZTtD644gM9uzYqJCwr"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PL7DC83C6B3312DF1E"
+        },
+        {
+          "label": "GATE Overflow | Algorithms | Test 1",
+          "url": "https://gateoverflow.in/exam/37/go2017-algorithms-1"
+        },
+        {
+          "label": "Test by Bikram | Algorithms | Test 2",
+          "url": "https://gateoverflow.in/exam/82/algorithm-test-2"
+        },
+        {
+          "label": "Algorithms - Previous GATE 1",
+          "url": "https://gateoverflow.in/exam/66/algorithms-previous-gate-1"
+        },
+        {
+          "label": "Algorithms · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/145/algorithms-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Algorithms · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/146/algorithms-gate2020-previous-gate-2"
+        }
+      ]
+    },
+    {
+      "code": "DL",
+      "name": "Digital Logic",
+      "desc": "Boolean algebra and circuits",
+      "links": [
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PL803563859BF7ED8C"
+        },
+        {
+          "label": "GATE Overflow | Digital Logic | Test 1",
+          "url": "https://gateoverflow.in/exam/33/go2017-digital-1"
+        },
+        {
+          "label": "Test by Bikram | Digital Logic | Test 2",
+          "url": "https://gateoverflow.in/exam/51/digital-design-set-2"
+        },
+        {
+          "label": "Digital Logic · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/157/digital-logic-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Digital Logic · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/158/digital-logic-gate2020-previous-gate-2"
+        },
+        {
+          "label": "Digital Logic · PYQs (3)",
+          "url": "https://gateoverflow.in/exam/174/digital-logic-gate2020-previous-gate-3"
+        },
+        {
+          "label": "Digital Logic · PYQs (4)",
+          "url": "https://gateoverflow.in/exam/175/digital-logic-gate2020-previous-gate-4"
+        }
+      ]
+    },
+    {
+      "code": "DBMS",
+      "name": "Database Systems",
+      "desc": "SQL, normalization and transactions",
+      "links": [
+        {
+          "label": "Revision & PYQs",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHh3otU-TnAK-GkqrvvOO33C"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PL-wVMhlYPDDkRQ0XrQ8IuslSiAWPpSfuJ"
+        },
+        {
+          "label": "Test by Bikram | Databases | Test 1",
+          "url": "https://gateoverflow.in/exam/50/database-systems"
+        },
+        {
+          "label": "Test by Bikram | Databases | Test 2",
+          "url": "https://gateoverflow.in/exam/85/dbms-subject-test-2"
+        },
+        {
+          "label": "Databases · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/155/databases-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Databases · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/156/databases-gate2020-previous-gate-2"
+        },
+        {
+          "label": "Databases · PYQs (3)",
+          "url": "https://gateoverflow.in/exam/172/databases-gate2020-previous-gate-3"
+        },
+        {
+          "label": "Databases · PYQs (4)",
+          "url": "https://gateoverflow.in/exam/173/databases-gate2020-previous-gate-4"
+        }
+      ]
+    },
+    {
+      "code": "DM",
+      "name": "Discrete Mathematics",
+      "desc": "Logic, sets and graph theory",
+      "links": [
+        {
+          "label": "Propositional logic",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHillKxh1_iFeZhy9MftHeWW"
+        },
+        {
+          "label": "Combinatorics",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHgm_UqwqckMxM68HS4BkjYY"
+        },
+        {
+          "label": "Recurrence relations",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHhhTH0o1JBMgscMUvxs4E_4"
+        },
+        {
+          "label": "Group theory",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHhXves0XVa8d5O6F4rUi3KR"
+        },
+        {
+          "label": "Graph theory",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHjQoj0k-BlI9zXE0QKdl-lI"
+        },
+        {
+          "label": "Set theory",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHjHnhdkPWFAlcizVQJ8w4TX"
+        },
+        {
+          "label": "Question practice",
+          "url": "https://www.youtube.com/playlist?list=PL3eEXnCBViH-WZfR3PRFfYs7WjUgcBlAZ"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PLgMDNELGJ1Ca7hpEIYtWvMXKcTx88OD2O"
+        },
+        {
+          "label": "Propositional logic 1",
+          "url": "https://gateoverflow.in/exam/438/discrete-mathematics-propositional-logic-test-1"
+        },
+        {
+          "label": "Propositional logic 2",
+          "url": "https://gateoverflow.in/exam/441/discrete-mathematics-propositional-logic-test-2"
+        },
+        {
+          "label": "Logic test 3",
+          "url": "https://gateoverflow.in/exam/447/discrete-mathematics-logic-test-3"
+        },
+        {
+          "label": "Logic test 4",
+          "url": "https://gateoverflow.in/exam/456/discrete-mathematics-logic-test-4"
+        },
+        {
+          "label": "Set Theory & Algebra · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/191/set-theory-%26-algebra-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Set Theory & Algebra · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/192/set-theory-%26-algebra-gate2020-previous-gate-2"
+        },
+        {
+          "label": "Combinatorics · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/193/combinatorics-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Mathematical Logic · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/194/mathematical-logic-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Mathematical Logic · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/195/mathematical-logic-gate2020-previous-gate-2"
+        },
+        {
+          "label": "Graph Theory · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/196/graph-theory-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Set Theory & Algebra - Previous GATE 1",
+          "url": "https://gateoverflow.in/exam/87/set-theory-%26-algebra-previous-gate-1"
+        },
+        {
+          "label": "Graph Theory - Previous GATE 1",
+          "url": "https://gateoverflow.in/exam/69/graph-theory-previous-gate-1"
+        }
+      ]
+    },
+    {
+      "code": "LA",
+      "name": "Linear Algebra",
+      "desc": "Matrices, vectors and eigenvalues",
+      "links": [
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PLFW6lRTa1g80fZ1giRbqbe_XdXPdkkyqY"
+        },
+        {
+          "label": "Essence of linear algebra",
+          "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"
+        },
+        {
+          "label": "Linear Algebra - Previous GATE 1",
+          "url": "https://gateoverflow.in/exam/68/linear-algebra-previous-gate-1"
+        },
+        {
+          "label": "Linear Algebra · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/161/linear-algebra-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Linear Algebra · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/162/linear-algebra-gate2020-previous-gate-2"
+        }
+      ]
+    },
+    {
+      "code": "PROB",
+      "name": "Probability",
+      "desc": "Random variables and distributions",
+      "links": [
+        {
+          "label": "Lectures",
+          "url": "https://www.youtube.com/playlist?list=PLhLZ_zxDsyOIKbQfKFM05BLYRhUZ7JP-M"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PLyqSpQzTE6M_JcleDbrVyPnE0PixKs2JE"
+        },
+        {
+          "label": "Open probability textbook",
+          "url": "https://www.probabilitycourse.com/"
+        },
+        {
+          "label": "Probability - Previous GATE 1",
+          "url": "https://gateoverflow.in/exam/67/probability-previous-gate-1"
+        },
+        {
+          "label": "Probability · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/159/probability-gate2020-previous-gate-1"
+        },
+        {
+          "label": "Probability · PYQs (2)",
+          "url": "https://gateoverflow.in/exam/160/probability-gate2020-previous-gate-2"
+        }
+      ]
+    },
+    {
+      "code": "CALC",
+      "name": "Calculus",
+      "desc": "Limits, derivatives and integrals",
+      "links": [
+        {
+          "label": "Calculus revision",
+          "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHi3R5H_NDKCB3aGvtLYlLrz"
+        },
+        {
+          "label": "NPTEL lectures",
+          "url": "https://www.youtube.com/playlist?list=PLEAYkSg4uSQ0q9CDkHkJGdUTQOgH1DLDj"
+        },
+        {
+          "label": "Khan Academy · Calculus 1",
+          "url": "https://www.khanacademy.org/math/calculus-1"
+        },
+        {
+          "label": "Calculus · PYQs (1)",
+          "url": "https://gateoverflow.in/exam/164/calculus-gate2020-previous-gate-1"
+        }
+      ]
+    },
+    {
+      "code": "GA",
+      "name": "General Aptitude",
+      "desc": "Verbal and quantitative reasoning",
+      "links": [
+        {
+          "label": "GATE Overflow | General Aptitude | Test 1",
+          "url": "https://gateoverflow.in/exam/36/go2017-aptitude-1"
+        },
+        {
+          "label": "Test by Bikram | General Aptitude | Test 2",
+          "url": "https://gateoverflow.in/exam/64/general-aptitude-set-2"
+        }
+      ]
+    },
+    {
+      "code": "MOCK",
+      "name": "Full-length mocks",
+      "desc": "",
+      "links": [
+        {
+          "label": "Test by Bikram | Mock GATE | Test 1",
+          "url": "https://gateoverflow.in/exam/70/go-17-mock-1"
+        },
+        {
+          "label": "Test by Bikram | Mock GATE | Test 2",
+          "url": "https://gateoverflow.in/exam/73/go-17-mock-2"
+        },
+        {
+          "label": "Test by Bikram | Mock GATE | Test 3",
+          "url": "https://gateoverflow.in/exam/74/go-17-mock-3"
+        },
+        {
+          "label": "Test by Bikram | Mock GATE | Test 4",
+          "url": "https://gateoverflow.in/exam/79/go-18-mock-4"
+        },
+        {
+          "label": "Test by Ruturaj | Mock GATE 1",
+          "url": "https://gateoverflow.in/exam/126/test-by-ruturaj-mock-1"
+        },
+        {
+          "label": "Applied Course | Mock GATE | Test 1",
+          "url": "https://gateoverflow.in/exam/136/applied-course-2019-mock1"
+        }
+      ]
+    },
+    {
+      "code": "PYQ",
+      "name": "Past papers",
+      "desc": "",
+      "links": [
+        {
+          "label": "GATE CSE 2024 | Set 1",
+          "url": "https://gateoverflow.in/exam/594/gate-cse-2024-set-1-original-paper"
+        },
+        {
+          "label": "GATE CSE 2024 | Set 2",
+          "url": "https://gateoverflow.in/exam/595/gate-cse-2024-set-2-original-paper"
+        },
+        {
+          "label": "GATE CSE 2023",
+          "url": "https://gateoverflow.in/exam/430/gate-cse-2023-original-paper"
+        },
+        {
+          "label": "GATE CSE 2022",
+          "url": "https://gateoverflow.in/exam/298/gate-cse-2022"
+        },
+        {
+          "label": "GATE CSE 2021 | Set 1",
+          "url": "https://gateoverflow.in/exam/263/gate-2021"
+        },
+        {
+          "label": "GATE CSE 2021 | Set 2",
+          "url": "https://gateoverflow.in/exam/264/gate-cse-2021-set-2"
+        },
+        {
+          "label": "GATE CSE 2020",
+          "url": "https://gateoverflow.in/exam/218/gate-cse-2020"
+        },
+        {
+          "label": "GATE CSE 2019",
+          "url": "https://gateoverflow.in/exam/141/gate2019"
+        },
+        {
+          "label": "GATE CSE 2018",
+          "url": "https://gateoverflow.in/exam/88/gate2018"
+        },
+        {
+          "label": "GATE CSE 2017 | Set 1",
+          "url": "https://gateoverflow.in/exam/76/gate-2017-set-1"
+        },
+        {
+          "label": "GATE CSE 2017 | Set 2",
+          "url": "https://gateoverflow.in/exam/75/gate-2017-set-2"
+        },
+        {
+          "label": "GATE CSE 2016 | Set 1",
+          "url": "https://gateoverflow.in/exam/8/gate-2016-1"
+        },
+        {
+          "label": "GATE CSE 2016 | Set 2",
+          "url": "https://gateoverflow.in/exam/9/gate-2016-2"
+        },
+        {
+          "label": "GATE CSE 2015 | Set 1",
+          "url": "https://gateoverflow.in/exam/10/gate-2015-1"
+        },
+        {
+          "label": "GATE CSE 2015 | Set 2",
+          "url": "https://gateoverflow.in/exam/11/gate-2015-2"
+        },
+        {
+          "label": "GATE CSE 2015 | Set 3",
+          "url": "https://gateoverflow.in/exam/12/gate-2015-3"
+        }
+      ]
+    },
+    {
+      "code": "PDF",
+      "name": "Notes & question banks",
+      "desc": "",
+      "links": [
+        {
+          "label": "GATE Overflow PDF releases",
+          "url": "https://github.com/GATEOverflow/GO-PDFs/releases"
+        }
+      ]
+    }
+  ],
+  "books": [
+    {
+      "code": "OS",
+      "title": "Operating System Concepts",
+      "author": "Silberschatz, Galvin & Gagne",
+      "edition": "International 9th",
+      "chapters": "2.1–2.5, 3, 4.1–4.3, 4.6, 5.1–5.3, 6.1–6.10, 7, 8.1–8.6, 9.1–9.6, 9.9, 10, 11.1–11.5, 12.1–12.6"
+    },
+    {
+      "code": "COA",
+      "title": "Computer Organization",
+      "author": "Carl Hamacher",
+      "edition": "",
+      "chapters": "1.6, 2.1–2.5, 2.9–2.10, 4.1–4.2, 4.4–4.6, 5.1–5.2, 5.4–5.8, 5.9.1, 6.1–6.4, 6.7.1, 7, 8.1–8.5, 8.8"
+    },
+    {
+      "code": "COA",
+      "title": "Computer Organization and Design: The Hardware/Software Interface",
+      "author": "David Patterson & John Hennessy",
+      "edition": "5th",
+      "chapters": "1, 2, 4.1–4.9, 4.14, 5.1–5.10"
+    },
+    {
+      "code": "CN",
+      "title": "Data Communications and Networking",
+      "author": "Behrouz A. Forouzan",
+      "edition": "5th",
+      "chapters": "1.1–1.3, 2, 3.6, 8–10, 11.1–11.2, 12, 13.1–13.2, 17.1, 18–19.2, 20–21.2, 23–24.3, 25.1–25.2, 26"
+    },
+    {
+      "code": "CD",
+      "title": "Compilers: Principles, Techniques, and Tools",
+      "author": "Aho, Lam, Sethi & Ullman",
+      "edition": "",
+      "chapters": ""
+    },
+    {
+      "code": "TOC",
+      "title": "An Introduction to Formal Languages and Automata",
+      "author": "Peter Linz",
+      "edition": "6th",
+      "chapters": "1.2–1.3, 2–12, Appendix A"
+    },
+    {
+      "code": "C",
+      "title": "The C Programming Language",
+      "author": "Brian Kernighan & Dennis Ritchie",
+      "edition": "2nd",
+      "chapters": "1–8"
+    },
+    {
+      "code": "DS",
+      "title": "Data Structures and Algorithms",
+      "author": "Narasimha Karumanchi",
+      "edition": "",
+      "chapters": ""
+    },
+    {
+      "code": "ALGO",
+      "title": "Introduction to Algorithms",
+      "author": "Cormen, Leiserson, Rivest & Stein",
+      "edition": "3rd",
+      "chapters": "1–4, 6–10, 11.1–11.4, 12.1–21.3 (check range), 15, 16.1–16.3, 17, 21–25.2"
+    },
+    {
+      "code": "ALGO",
+      "title": "Algorithm Design",
+      "author": "Jon Kleinberg & Éva Tardos",
+      "edition": "",
+      "chapters": "1–6"
+    },
+    {
+      "code": "DL",
+      "title": "Digital Logic and Computer Design",
+      "author": "M. Morris Mano",
+      "edition": "",
+      "chapters": "1.1–1.8, 2.1–2.7, 3–7"
+    },
+    {
+      "code": "DBMS",
+      "title": "Fundamentals of Database Systems",
+      "author": "Ramez Elmasri & Shamkant Navathe",
+      "edition": "7th",
+      "chapters": "1.3–1.6, 2.1–2.3, 3, 5–8, 9.1, 14.1–14.5, 14.6–14.7 (overview), 15.1–15.4, 16.1–16.7, 17.1–17.6, 20.1–20.5, 21.1–21.4, 21.7"
+    },
+    {
+      "code": "DM",
+      "title": "Discrete Mathematics and Its Applications",
+      "author": "Kenneth H. Rosen",
+      "edition": "Indian 7th",
+      "chapters": "1, 2, 4–8, 11.1–11.3"
+    },
+    {
+      "code": "DM",
+      "title": "Discrete Mathematics with Applications",
+      "author": "Susanna S. Epp",
+      "edition": "4th",
+      "chapters": "1, 2.1–2.3, 3, 4 (optional), 5.1, 5.5–5.7, 6–10, 11–12 (optional)"
+    },
+    {
+      "code": "PROB",
+      "title": "Introduction to Probability Models",
+      "author": "Sheldon M. Ross",
+      "edition": "",
+      "chapters": ""
+    },
+    {
+      "code": "PROB",
+      "title": "Introduction to Probability, Statistics, and Random Processes",
+      "author": "Hossein Pishro-Nik",
+      "edition": "",
+      "chapters": "",
+      "url": "https://www.probabilitycourse.com/"
+    }
+  ]
+}
