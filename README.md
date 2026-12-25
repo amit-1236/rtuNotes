@@ -36,9 +36,13 @@ Create `server/.env` locally. Use one `NAME=value` entry per line and keep the f
 | `MONGO_URI` | Connection string including the development database name |
 | `CLIENT_URL` | Browser origin, typically `http://localhost:5173` |
 | `ADMIN_EMAIL` | Email for the local admin account |
-| `ADMIN_PASSWORD` | Unique password for the admin account |
-| `JWT_SECRET` | A separate, randomly generated secret for signing tokens |
+| `ADMIN_PASSWORD` | Unique password, at least 12 characters in production |
+| `JWT_SECRET` | Independent random signing secret, at least 32 characters in production |
+| `NODE_ENV` | Set to `production` on the host to enforce minimum credential lengths |
+| `TRUST_PROXY_HOPS` | Optional, defaults to zero. Set only after confirming the number of trusted reverse proxies on every request path. |
 | `PORT` | Optional API port, defaults to `5000` |
+
+Set `CLIENT_URL` to the exact frontend origin, including the port. Browser requests from other origins receive 403. Login permits ten failed attempts per IP per 15 minutes per server process. Without proxy configuration, clients behind a proxy may share its limit.
 
 The client uses `/api` by default. [Vite](client/vite.config.js) forwards those requests to port 5000 during development. If you change the API port, update the proxy target too.
 
@@ -99,4 +103,4 @@ The build produces `client/dist/`. For deployment, configure the frontend host t
 
 Review the [roadmap](ROADMAP.md) and [architecture guide](PROJECT_CONTEXT.md) before making changes. Keep each pull request focused and include the checks you ran. For UI changes, include desktop and mobile screenshots.
 
-Neither package currently defines a test or lint script. Run the client build, exercise affected routes in a browser, and use `node --check` on changed server files. Use disposable records for database checks.
+Run `npm --prefix server test` for isolated API tests with synthetic credentials and stubbed database I/O. Run the client build, exercise affected routes in a browser, and use `node --check` on changed server files. Use disposable records for database checks.

@@ -1,17 +1,50 @@
-import "dotenv/config";
+import { pathToFileURL } from "node:url";
+import dotenv from "dotenv";
+import connectDB from "./config/db.js";
 import express from "express";
 import cors from "cors";
-import connectDB from "./config/db.js";
+import { validateConfig } from "./config/env.js";
+import { errors } from "./middleware/errors.js";
 import authRoutes from "./routes/auth.js";
 import subjectRoutes from "./routes/subjects.js";
 import resourceRoutes from "./routes/resources.js";
 
-const app = express();
-app.use(cors({ origin: process.env.CLIENT_URL }));
-app.use(express.json());
-app.get("/api/health", (_, res) => res.json({ ok: true }));
-app.use("/api/auth", authRoutes);
-app.use("/api/subjects", subjectRoutes);
-app.use("/api/resources", resourceRoutes);
+export function createApp() {
+  const { origin, hops } = validateConfig(process.env);
+  const app = express();
+  app.disable("x-powered-by");
+  app.set("trust proxy", hops);
+  app.use((req, res, next) => {
+    res.set("X-Content-Type-Options", "nosniff");
+    res.set("Cache-Control", "no-store");
+    res.vary("Origin");
+    if (req.headers.origin && req.headers.origin !== origin) {
+      return res.status(403).json({ message: "Origin not allowed" });
+    }
+    next();
+  });
+  app.use(cors({ origin, allowedHeaders: ["Content-Type", "Authorization"],
+    methods: ["GET", "POST", "PUT", "DELETE"] }));
+  app.use(express.json({ limit: "32kb" }));
+  app.get("/api/health", (_, res) => res.json({ ok: true }));
+  app.use("/api/auth", authRoutes());
+  app.use("/api/subjects", subjectRoutes);
+  app.use("/api/resources", resourceRoutes);
+  app.use((req, res) => res.status(404).json({ message: "Route not found" }));
+  app.use(errors);
+  return app;
+}
 
-connectDB().then(() => app.listen(process.env.PORT || 5000, () => console.log(`API running at port ${process.env.PORT}`)));
+// Importing the app factory in tests must not load credentials or connect to MongoDB.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  dotenv.config();
+  const app = createApp();
+  try {
+    await connectDB();
+  } catch {
+    console.error("Database connection failed. Check database configuration and access.");
+    process.exit(1);
+  }
+  const port = process.env.PORT || 5000;
+  app.listen(port, () => console.log(`API running at port ${port}`));
+}

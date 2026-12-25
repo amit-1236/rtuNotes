@@ -6,17 +6,15 @@ These are proposed priorities based on the [reviewed issues](PROGRESS.md). They 
 
 | Work | Done when |
 | --- | --- |
-| Prevent stale admin actions | Changing year or clearing a subject immediately resets the selection and resource list. Slow responses cannot restore old rows. A two-year regression check confirms that actions only affect the current selection. |
-| Enforce admin access consistently | The server rejects incomplete authentication configuration at startup without exposing it. All writes require a valid admin role. Missing, invalid, expired and unauthorized sessions are covered by checks. Logout clears sensitive form state and expired sessions return to login. |
-| Validate resource writes | Create and update share an explicit field list and validation rules. Both reject invalid IDs, nonexistent subjects, unsupported URL schemes and invalid units or types. Check that older records without a unit still render. |
-| Make failure responses predictable | Handle rejected database operations and malformed input consistently. Return JSON errors with appropriate status codes, including 404 for missing write targets. The client handles non-JSON failures and exposes failed admin actions. |
+| Verify production deployment | Confirm the exact client origin, production credentials and trusted proxy configuration. Check login throttling through the host and use a shared counter store before scaling to multiple processes. |
+| Verify persistence | Exercise authorized writes on a disposable MongoDB database, including concurrent edits, legacy unit handling and database failures. Review legacy links omitted by URL validation. |
 
 ## P1 — Complete existing workflows and make them testable
 
 | Work | Done when |
 | --- | --- |
-| Establish repeatable checks | Add automated coverage for P0 cases, catalog filtering, slug lookup and resource grouping. Run the client build and checks in CI using isolated data. Verify the README setup on a fresh checkout. |
-| Finish resource editing | After update validation is in place, connect the PUT endpoint through `client/src/api.js` and `Admin.jsx`. Verify save, cancel, error recovery and refreshed student views without creating a duplicate. |
+| Establish repeatable checks | Extend server security tests with automated browser coverage for admin year changes, catalog filtering, slug lookup and resource grouping. Run the client build and checks in CI using isolated data. Verify the README setup on a fresh checkout. |
+| Finish resource editing | Connect the PUT endpoint through `client/src/api.js` and `Admin.jsx`. Verify save, cancel, error recovery and refreshed student views without creating a duplicate. |
 | Improve student search and navigation | Distinguish loading, no matches, missing subjects and request failures. Keep the latest search result when responses arrive out of order. Verify skill cards resolve to the correct detail pages. Add an unknown-route view with a way home. |
 | Resolve remaining placeholder links | Give the Support Us footer link and the generic GitHub link real destinations or hide them. Verify both from home and nested pages. |
 | Check accessibility and mobile use | Use one main landmark, labeled controls and keyboard-operable category tabs with associated panels. Check focus, the PYQ table and document cards on narrow screens. |
