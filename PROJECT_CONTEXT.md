@@ -17,7 +17,7 @@ The browser uses `client/src/api.js` for JSON requests. `client/src/config.js` d
 
 ## Client routes
 
-`client/src/App.jsx` places every route between a shared `Navbar` and `Footer`. Both use `Logo` and the branding constants. Page state lives in React hooks. The global stylesheet supplies the dark theme, shared cards, responsive grids and resource views.
+`client/src/App.jsx` places every route between a shared `Navbar` and `Footer`. Both use `Logo` and the branding constants. Page state lives in React hooks. Dark mode is the default. The navbar toggles light mode and saves the choice in localStorage under `bb-theme`. The client entry HTML restores it before paint. The centered navbar uses 80% of the available width. Main and footer content use 85%. Light colors apply to the navigation and main content while the footer keeps its dark palette.
 
 | Path | Component | Behavior and data source |
 | --- | --- | --- |

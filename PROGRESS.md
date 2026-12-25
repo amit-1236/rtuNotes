@@ -1,5 +1,13 @@
 # Project progress
 
+## 2026-12-26 Wider layout
+
+Working tree only. Centered the navbar at 80% and main and footer content at 85%. Removed the nested subject and home skill grid width caps. The production build passed. Chrome confirmed the requested widths and no horizontal page overflow in both themes on the nine routes listed below at 320, 360, 390, 461, 561, 801, 961 and 1600 px. Populated subject pages still need a development data check.
+
+## 2026-12-26 Theme switch
+
+Working tree only. Added a persistent navbar theme switch, a cream light palette and a two-row navigation layout through 960 px. The client build passed. Chrome verified the dark default, switching both ways, persistence across page loads and unchanged footer background. Checked navigation and main widths at 320, 390, 801 and 1320 px on home, years, about, admin login, GATE, skills and all three support routes. Next, review populated subject and signed-in admin screens with development data.
+
 ## 2026-12-26 README refresh
 
 Working tree only. Updated the GitHub overview, setup, catalog guidance and build instructions. Checked relative links and command names against the repository. Next, verify the setup with a fresh checkout and a disposable database.

@@ -48,18 +48,23 @@ a {
     right: -100px
 }
 
+.container,
+.footer-inner,
+.footer-bottom {
+    width: 85%;
+}
+
 .container {
-    max-width: 1150px;
     margin: 0 auto;
-    padding: 110px 20px 60px
+    padding: 110px 0 60px
 }
 
 .glass-nav {
+    width: 80%;
     position: fixed;
     top: 14px;
     left: 50%;
     transform: translateX(-50%);
-    width: min(1100px, 88%);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -151,7 +156,6 @@ a {
 
 @media (max-width: 560px) {
     .glass-nav {
-        width: calc(100% - 24px);
         padding: 10px 12px;
     }
 
@@ -1261,9 +1265,8 @@ select option {
 }
 
 .footer-inner {
-    max-width: 1150px;
     margin: 0 auto;
-    padding: 72px 20px 56px;
+    padding: 72px 0 56px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -1345,11 +1348,10 @@ select option {
 }
 
 .footer-bottom {
-    max-width: 1150px;
     margin: 0 auto;
     border-top: 1px solid rgba(255, 255, 255, .14);
     text-align: center;
-    padding: 24px 20px 0
+    padding: 24px 0 0
 }
 
 .footer-copy {
@@ -1378,11 +1380,6 @@ select option {
     width: .9em;
     height: .9em;
     flex-shrink: 0
-}
-
-.subject-page {
-    max-width: 1150px;
-    margin: 0 auto;
 }
 
 .subject-heading {
@@ -2012,8 +2009,6 @@ select option {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 34px;
-    max-width: 1000px;
-    margin: 0 auto;
 }
 
 .tech-skill-card {
@@ -2023,8 +2018,6 @@ select option {
     border: 1px solid rgba(255, 255, 255, 0.12);
     transition: transform 0.3s ease,
         box-shadow 0.3s ease;
-    width: 90%;
-    margin: 0 auto;
 }
 
 .tech-skill-card:hover {
@@ -2195,4 +2188,115 @@ select option {
     .bb-support fieldset {
         grid-template-columns: minmax(0, 1fr);
     }
+}
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    border-color: var(--primary);
+}
+
+@media (max-width: 960px) {
+    .glass-nav {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .glass-nav nav { gap: clamp(4px, 2vw, 12px); }
+    .glass-nav .btn.small { padding: 8px clamp(6px, 2vw, 14px); }
+    .glass-nav .brand-accent { display: inline; }
+    .theme-toggle { width: 34px; height: 34px; }
+    .container { padding-top: 132px; }
+}
+
+@media (max-width: 460px) {
+    .glass-nav .brand-link { align-self: flex-start; }
+    .glass-nav .theme-toggle { position: absolute; top: 5px; right: 8px; }
+    .glass-nav nav { gap: 1.4vw; font-size: min(.8rem, 3.75vw); }
+    .glass-nav .btn.small { padding-inline: 1.6vw; }
+}
+
+/* Keep the footer on the original palette. */
+[data-theme="light"] body {
+    background: #eeeae6;
+}
+
+[data-theme="light"] .blob { display: none; }
+
+[data-theme="light"] :is(main, .glass-nav) {
+    --bg: #eeeae6;
+    --text: #1b1817;
+    --muted: #504b46;
+    --primary: #963900;
+    --accent: #963900;
+    --glass: #f6f3f0;
+    --border: #d9d3ce;
+    color: var(--text);
+}
+
+[data-theme="light"] .glass-nav { background: var(--bg); }
+
+[data-theme="light"] :is(.btn, .resource-tab.active, .explore-skills-btn, .pyq-download) {
+    background: #1b1817;
+    color: white;
+    box-shadow: inset 0 -2px #d65e11;
+}
+
+[data-theme="light"] .glass-nav nav .btn.active { color: #ffb077; }
+
+[data-theme="light"] .grad {
+    background: none;
+    color: var(--text);
+}
+
+[data-theme="light"] .gate-promo {
+    --text: white;
+    --primary: #ff994f;
+    --accent: #ff994f;
+    --muted: #eeeae6;
+    background: #1b1817;
+    color: var(--text);
+}
+
+[data-theme="light"] .gate-promo .grad { color: var(--primary); }
+[data-theme="light"] .gate-promo-core { color: #1b1817; }
+[data-theme="light"] .gate-promo .btn { background: #eeeae6; color: #1b1817; }
+
+[data-theme="light"] :is(.tech-skill-card, .document-card, input, textarea, select) {
+    background: var(--glass);
+    border-color: var(--border);
+}
+
+[data-theme="light"] .bb-support { color-scheme: light; }
+[data-theme="light"] :is(.bb-support [role="alert"], .link-btn) { color: #a11a25; }
+
+[data-theme="light"] :is(.tech-heading p, .tech-skill-content p) {
+    color: var(--muted);
+    opacity: 1;
+}
+
+[data-theme="light"] :is(.about-intro, .about-story p, .gate-topic-list,
+    .resource-tab:not(.active), .pyq-table th, .pyq-paper-name) {
+    color: var(--text);
+}
+
+[data-theme="light"] :is(.tech-heading span, .section-label, .subject-eyebrow,
+    .bb-support header span, .about-label, .about-links a .about-icon,
+    .about-links a:hover > svg:last-child, .gc-nav a[aria-current], .gc-nav a:hover,
+    .gc-count, .gc-link, .gc-book summary, .gate-stats strong, .gate-official-tag,
+    .gate-subject-code, .gate-source a, .tag, .unit-icon, .file-icon, .document-icon,
+    .document-card-footer a, .resource-empty > span, .pyq-year, .pyq-type) {
+    color: var(--primary);
 }

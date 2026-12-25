@@ -29,7 +29,7 @@ export default function TechSkills() {
         <section className="tech-skills-section">
 
             <div className="tech-heading">
-                <span>LEARN • BUILD • GROW</span>
+                <h3>LEARN • BUILD • GROW</h3>
                 <h2>Explore Tech Skills 🚀</h2>
                 <p>
                     Discover in-demand technology skills and

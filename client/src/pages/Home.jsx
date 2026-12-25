@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { YearCards } from "../components/Years";
 import TechSkills from "./TechSkills";
 import Gate from "./Gate";
+import About from "./About";
 
 const CERTIFICATION_PLATFORMS = [
   {
@@ -164,6 +165,8 @@ export default function Home() {
 
 
       <TechSkills />
+
+      < About />
 
     </>
   );
