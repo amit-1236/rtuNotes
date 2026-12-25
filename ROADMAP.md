@@ -15,9 +15,9 @@ These are proposed priorities based on the [reviewed issues](PROGRESS.md). They 
 
 | Work | Done when |
 | --- | --- |
-| Establish repeatable checks | Add automated coverage for P0 cases, catalog filtering, slug lookup and resource grouping. Run the client build and checks in CI using isolated data. Document a fresh setup that works without the missing template. |
+| Establish repeatable checks | Add automated coverage for P0 cases, catalog filtering, slug lookup and resource grouping. Run the client build and checks in CI using isolated data. Verify the README setup on a fresh checkout. |
 | Finish resource editing | After update validation is in place, connect the PUT endpoint through `client/src/api.js` and `Admin.jsx`. Verify save, cancel, error recovery and refreshed student views without creating a duplicate. |
-| Improve student search and navigation | Distinguish loading, no matches, missing subjects and request failures. Keep the latest search result when responses arrive out of order. Give each skill card a working destination or remove its inactive action. Add an unknown-route view with a way home. |
+| Improve student search and navigation | Distinguish loading, no matches, missing subjects and request failures. Keep the latest search result when responses arrive out of order. Verify skill cards resolve to the correct detail pages. Add an unknown-route view with a way home. |
 | Resolve remaining placeholder links | Give the Support Us footer link and the generic GitHub link real destinations or hide them. Verify both from home and nested pages. |
 | Check accessibility and mobile use | Use one main landmark, labeled controls and keyboard-operable category tabs with associated panels. Check focus, the PYQ table and document cards on narrow screens. |
 

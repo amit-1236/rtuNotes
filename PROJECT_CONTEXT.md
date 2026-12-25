@@ -28,7 +28,7 @@ The browser uses `client/src/api.js` for JSON requests. `client/src/config.js` d
 | `/year/:year` | `Subjects.jsx` | Fetches on year or search text changes. Subject cards link by slug. |
 | `/subject/:slug` | `Subject.jsx` | Fetches a subject and its resources together. Search and category selection then run locally. |
 | `/admin` | `Admin.jsx` | Shows login or the resource form and list. Reads subjects by year, resolves the selected ID to a slug for retrieval, and refreshes the list after adding or deleting a link. |
-| `/skills` | `AllSkills.jsx` | Six static skill cards with tags and levels. Their detail links currently have no matching route. |
+| `/skills` | `AllSkills.jsx` | Six static skill cards with tags and levels. Detail links use `/skills/:skillId` and `SkillDetail.jsx` looks up the selected path in `skillsData.js`. |
 | `/gate` | `Gate.jsx` | Static GATE 2027 CS page with a collapsed “See full syllabus” accordion containing ten numbered sections plus General Aptitude, expandable topic lists and a source link. |
 
 Skills, certification links and GATE topics are defined in the client. They are independent of the MongoDB catalog and require manual content updates.
