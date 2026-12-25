@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import Logo from "./Logo";
 
 export default function Navbar() {
@@ -7,9 +7,14 @@ export default function Navbar() {
       <Link to="/" className="brand-link">
         <Logo />
       </Link>
-      {/* <Link to="/years" className="btn small">Years</Link> */}
-      {/* add here admin login btn */}
-      <Link to="/admin" className="btn small">Admin</Link>
+      <nav aria-label="Main">
+        <Link to="/years" className="btn small">Years</Link>
+        <Link to="/contact" className="btn small">Contact</Link>
+        <Link to="/admin" className="btn small">Admin</Link>
+        <NavLink to="/about" className="btn small">About</NavLink>
+
+
+      </nav>
     </header>
   );
 }

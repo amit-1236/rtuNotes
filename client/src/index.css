@@ -124,9 +124,11 @@ a {
     display: flex;
     gap: 18px;
     align-items: center;
-    font-size: .9rem
+    font-size: .9rem;
+    white-space: nowrap
 }
 
+.glass-nav nav a:not(.btn):hover,
 .glass-nav nav a.active {
     color: var(--primary)
 }
@@ -145,6 +147,26 @@ a {
 
 .btn.small {
     padding: 8px 16px
+}
+
+@media (max-width: 560px) {
+    .glass-nav {
+        width: calc(100% - 24px);
+        padding: 10px 12px;
+    }
+
+    .glass-nav .brand-logo { gap: 6px; }
+    .glass-nav .brand-mark { width: 28px; height: 28px; }
+    .glass-nav .brand-text { font-size: clamp(.85rem, 3.5vw, 1.1rem); }
+    .glass-nav nav { gap: 12px; font-size: .8rem; }
+    .glass-nav .btn.small { padding: 8px 10px; }
+}
+
+@media (max-width: 384px) {
+    .glass-nav .brand-accent { display: block; }
+    .glass-nav .brand-text { font-size: .8rem; line-height: 1.15; }
+    .glass-nav nav { gap: 9px; }
+    .glass-nav .btn.small { padding-inline: 8px; }
 }
 
 .hero {
@@ -178,6 +200,142 @@ a {
 .home-section {
     margin-top: 64px;
     margin-bottom: 50px;
+}
+
+.about-hero,
+.about-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+}
+
+.about-hero {
+    padding: clamp(24px, 4vw, 58px) 0 clamp(48px, 6vw, 84px);
+}
+
+.about-label,
+.bb-support header span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #ffb17c;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+}
+
+.about-label::before,
+.bb-support header span::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: var(--primary);
+}
+
+.about-hero h1 {
+    margin: 18px 0 22px;
+    font-size: clamp(2.8rem, 5.6vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.045em;
+}
+
+.about-intro,
+.about-story p {
+    color: #c9bfd3;
+    line-height: 1.8;
+}
+
+.about-intro {
+    max-width: 46ch;
+    font-size: 1.05rem;
+}
+
+.about-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.about-action:hover { filter: brightness(1.1); }
+
+.about-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: radial-gradient(ellipse, rgba(249, 115, 22, .16), transparent 70%);
+}
+
+.about-story {
+    border-top: 1px solid var(--border);
+    padding-top: clamp(38px, 5vw, 64px);
+}
+
+.about-story h2 {
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    letter-spacing: -.03em;
+}
+
+.about-story p { margin-top: 16px; }
+
+.about-links a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 21px 0;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.about-links a + a { border-top: 1px solid var(--border); }
+.about-links svg { flex-shrink: 0; }
+.about-links span { flex: 1; }
+
+.about-links strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.about-icon {
+    box-sizing: content-box;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--glass);
+    color: #ffab70;
+}
+
+.about-links a:nth-child(2) .about-icon { color: #ff87b9; }
+.about-links a:nth-child(3) .about-icon { color: #c6a3ff; }
+.about-links a:hover strong,
+.about-links a:hover > svg:last-child { color: #ffb17c; }
+
+.about-page a:focus-visible {
+    outline: 2px solid #ffb17c;
+    outline-offset: 5px;
+}
+
+@media (max-width: 800px) {
+    .about-hero,
+    .about-story {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .about-hero { text-align: center; padding-top: 12px; }
+    .about-hero h1 { font-size: clamp(2.55rem, 11vw, 3.8rem); }
+    .about-label { justify-content: center; }
+    .about-label::before { display: none; }
+    .about-intro { margin-inline: auto; font-size: 1rem; }
+    .about-hero img { max-width: 480px; margin-inline: auto; }
+    .about-links a { gap: 12px; font-size: .85rem; }
+    .about-links strong { font-size: 1rem; }
+    .about-icon { padding: 9px; }
 }
 
 /* GateResource sits inside the existing syllabus. Only swap its surrounding
@@ -1934,5 +2092,107 @@ select option {
 
     .tech-skill-image {
         height: 190px;
+    }
+}
+
+/* Student support */
+.bb-support {
+    container-type: inline-size;
+    color-scheme: dark;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: clamp(18px, 4vw, 38px);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .2);
+}
+
+.bb-support h1 {
+    margin: 10px 0 26px;
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    letter-spacing: -.04em;
+    line-height: 1.15;
+}
+
+.bb-support fieldset,
+.bb-support [role="status"] {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+.bb-support fieldset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bb-support .wide {
+    grid-column: 1 / -1;
+    overflow-wrap: anywhere;
+}
+
+.bb-support label {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.bb-support :is(input, select, textarea) {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(14, 10, 20, .65);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+.bb-support textarea {
+    resize: vertical;
+    min-height: 115px;
+}
+
+.bb-support ::placeholder,
+.bb-support select:invalid,
+.bb-support small {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.bb-support :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.bb-support .btn {
+    font-size: 1rem;
+    min-height: 48px;
+}
+
+.bb-support .btn:enabled:hover {
+    box-shadow: 0 4px 20px rgba(225, 29, 143, .35);
+}
+
+.bb-support .btn:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.bb-support [role="alert"] {
+    color: #ffb4c5;
+    font-size: .9rem;
+}
+
+@container (max-width: 460px) {
+    .bb-support fieldset {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

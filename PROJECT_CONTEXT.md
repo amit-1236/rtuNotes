@@ -22,6 +22,8 @@ The browser uses `client/src/api.js` for JSON requests. `client/src/config.js` d
 | Path | Component | Behavior and data source |
 | --- | --- | --- |
 | `/` | `Home.jsx` | Start Exploring opens year 3. The page reuses `YearCards`, promotes GATE, links to four certification platforms with logos from `client/public/logos/`, and renders four `TechSkills` previews. |
+| `/about` | `About.jsx` | Public About Us page linked from the header and footer. Explains the name and purpose of the project and links to `/years`, `/gate` and `/skills`. It uses a local illustration and needs no API calls. |
+| `/contact`, `/request-notes`, `/report-issue` | `components/SupportForm.jsx` | Shared responsive form for messages, material requests and issue reports. The client posts to `/api/support` by default. The local Express app has no matching handler. |
 | `/Years` | `components/Years.jsx` | Renders cards for years 1–4 from client configuration. Links using lowercase `/years` also match. |
 | `/year/:year` | `Subjects.jsx` | Fetches on year or search text changes. Subject cards link by slug. |
 | `/subject/:slug` | `Subject.jsx` | Fetches a subject and its resources together. Search and category selection then run locally. |
@@ -30,6 +32,12 @@ The browser uses `client/src/api.js` for JSON requests. `client/src/config.js` d
 | `/gate` | `Gate.jsx` | Static GATE 2027 CS page with a collapsed “See full syllabus” accordion containing ten numbered sections plus General Aptitude, expandable topic lists and a source link. |
 
 Skills, certification links and GATE topics are defined in the client. They are independent of the MongoDB catalog and require manual content updates.
+
+### About Us illustration
+
+The built-in image generator produced the [study illustration](client/public/about-study.webp). It is stored as a transparent WebP. The final prompt was
+
+> Wide transparent cutout for a dark aubergine About Us page. Two Indian engineering students in their early twenties, a friendly senior in an orange hoodie and a classmate with glasses in lilac, lean over a shared notebook beside a laptop and textbooks. Warm editorial illustration with expressive faces, midnight ink outlines, textured shadows and coral highlights. A few fine hand-drawn engineering doodles float above them. Compact, complete silhouette, no scenery, words or logos.
 
 ### Following a subject request
 
