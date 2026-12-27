@@ -5,6 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { chromium } from "playwright-core";
 import { build, preview } from "vite";
+import { checkDeployment } from "./deployment.js";
 import { startFixture } from "../../server/checks/fixture.js";
 import Resource from "../../server/src/models/Resource.js";
 
@@ -21,6 +22,8 @@ test("production client with a separate API origin and disposable MongoDB", asyn
   const browser = await chromium.launch(process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
   t.after(() => browser.close());
+  await assert.rejects(checkDeployment(browser, "https://wrong.example.invalid", api), /CLIENT_URL/);
+  await checkDeployment(browser, origin, api);
   const page = await browser.newPage();
   page.setDefaultTimeout(6000);
   const errors = [];

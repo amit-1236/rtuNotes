@@ -2,9 +2,9 @@
 
 A study portal for engineering students. Choose an academic year, find a subject, and open notes, books, previous-year question papers (PYQs), or syllabi in one place.
 
-**React 18 · Vite 5 · Express 4 · MongoDB · Mongoose 8**
+**React 18 · Vite 6 · Express 4 · MongoDB · Mongoose 9**
 
-[Quick start](#quick-start) · [Content management](#content-management) · [Project structure](#project-structure) · [Contributing](#contributing)
+[Quick start](#quick-start) · [Content management](#content-management) · [Project structure](#project-structure) · [Render deployment](#render-deployment) · [Verification](#verification) · [Contributing](#contributing)
 
 ## Features
 
@@ -103,12 +103,53 @@ The build produces `client/dist/`. For deployment, configure the frontend host t
 
 ## Render deployment
 
-The [Blueprint](render.yaml) prepares a static client and a single free API instance for a pilot. It uses separate origins and manual deploys. It does not provision MongoDB or run the seed. The [free service](https://render.com/docs/free) can take about a minute to wake. Choose an always-on API plan in the [Blueprint settings](https://render.com/docs/blueprint-spec) for production.
+Start with **staging**, a hosted copy for testing with fake data. Anyone with its public URL may be able to visit it. You need the GitHub repository, a Render account and a MongoDB database. Render gives the site an [HTTPS address](https://render.com/docs/static-sites), so a custom domain can wait.
 
-1. Prepare a dedicated database with restricted access. Confirm the target and backup plan before importing the catalog. Decide who will review submissions and how long to retain students' contact details.
-2. In Render, select the repository and Blueprint. Provide the production database URI, admin email and unique password through the private setup prompts. Render generates the independent signing secret. Confirm the proxy path before setting `TRUST_PROXY_HOPS`. Use zero until the trusted hop count is known.
-3. Use the static site's exact HTTPS origin for `CLIENT_URL` and the API's HTTPS origin followed by `/api` for `VITE_API_URL`. Verify both against the assigned hostnames. If either changes, update the service settings, restart the API and rebuild the client. The frontend API address is public.
-4. Check `/api/health` and `/api/ready` on the API host. Readiness returns 503 when Mongoose is disconnected. Reload a nested subject route on the static host. Check the catalog, login, inbox permissions and form delivery with disposable staging data. Verify throttling through the actual proxy before opening access. Use a shared rate-limit store before scaling to multiple API processes.
+| Part | What it does | Where it runs |
+| --- | --- | --- |
+| Website | Shows the pages students open | Render static site, built from `client/` |
+| API | Handles searches, admin access and forms | Render web service, built from `server/` |
+| Database | Keeps subjects, resource links and private support messages | MongoDB, for example Atlas |
+
+### 1. Prepare a test database and release
+
+1. Push the reviewed changes to GitHub. Check that **Actions → Portal checks** passed for the exact commit you want to deploy. Render reads the repository, so local changes stay on your machine.
+2. In [MongoDB Atlas](https://www.mongodb.com/docs/atlas/connect-to-cluster/), create a separate staging database and a database user with read/write access only to that database. Under **Connect → Drivers**, copy the connection string privately. Include the database name between the host's slash and any `?` options. Keep a separate database and credentials for production.
+3. In [Render](https://render.com/docs/infrastructure-as-code), choose **New → Blueprint**, connect the repository, select your branch and review [render.yaml](render.yaml). It defines both services and their build commands. It leaves database creation and seeding to you.
+
+### 2. Connect the three parts
+
+Enter these settings in Render's setup prompts. The two example addresses below deliberately do not resolve. If Render has yet to assign URLs, use these placeholders temporarily and replace both before using the site.
+
+| Render service | Setting | What to enter |
+| --- | --- | --- |
+| API | `MONGO_URI` | Private connection string for the chosen database |
+| API | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Admin login and a unique password of at least 12 characters. These are separate from your database login. |
+| API | `CLIENT_URL` | Website address only, e.g. `https://site.example.invalid` |
+| API | `TRUST_PROXY_HOPS` | Start with `0` for setup. Verify the actual [proxy path](https://expressjs.com/en/guide/behind-proxies.html) before opening access. |
+| Static site | `VITE_API_URL` | API address ending in `/api`, e.g. `https://api.example.invalid/api` |
+
+Render generates `JWT_SECRET` for the API. The Blueprint also sets production mode and Node 22. Everything in the browser build is public. Keep passwords, database URLs and signing keys out of the client, Git and chat.
+
+1. Select **Deploy Blueprint**. On the API service, open **Connect → Outbound**. Add the [listed IP ranges](https://render.com/docs/outbound-ip-addresses) to the Atlas IP access list. These ranges are shared, so keep database access restricted to the application user. The first API start can fail while this access is missing.
+2. Copy the actual HTTPS addresses from Render. Save the correct `CLIENT_URL` on the API and redeploy it. Save the correct `VITE_API_URL` on the static site and rebuild it. Repeat when the domain changes. The Blueprint disables automatic service deploys for ordinary code pushes.
+3. For a **new, empty** staging database, use a machine with database access and the server dependencies installed. Set `MONGO_URI` privately for that session. Confirm it names the staging database before running `npm --prefix server run seed` once from the repository root. This command otherwise uses the local `server/.env` setting. Remove temporary IP access afterwards.
+4. The seed adds 57 subjects and **zero study links**. Use [Admin](#content-management) to add links. For an existing catalog, back it up first and keep subject IDs intact when migrating resources.
+
+### 3. Test before inviting students
+
+After [installing the client and Chrome](#verification), run this from the repository root with your two real public addresses. The first argument matches `CLIENT_URL`, the second matches `VITE_API_URL`.
+
+```bash
+npm --prefix client run check:deployment -- https://site.example.invalid https://api.example.invalid/api
+```
+
+The [read-only check](client/checks/deployment.js) tests API health, database readiness, browser permission to submit a form, anonymous inbox denial, the year 3 list and a direct subject page load. It needs at least one year 3 subject. It uses no credentials and submits no data.
+
+- **On staging**, sign in at `/admin`, add and edit a test link, open it in a signed-out browser, then remove it. Send a fake message through each form and confirm all three appear in the private inbox.
+- **Check rate limits** on staging. Confirm how many trusted proxies sit between Express and each visitor before setting `TRUST_PROXY_HOPS`. Verify the login and support limits from two separate networks. A limit reached on one should leave the other usable. Keep one API process until counters are shared.
+- **Before launch**, choose an always-on API plan for predictable access. The [free API](https://render.com/docs/free) sleeps after 15 idle minutes and can take about a minute to wake. Arrange [database backups](https://www.mongodb.com/docs/atlas/backup-restore-cluster/), test a restore to a separate database and decide who deletes old support messages and when. The app has no automatic expiry.
+- **For production**, use the tested commit, production credentials and the final URLs. Repeat the read-only check and open representative study links while signed out. Keep the last working release available to redeploy if a check fails.
 
 ## Verification
 
@@ -121,7 +162,9 @@ npm --prefix client run build
 npm --prefix client run test:browser
 ```
 
-The first suite stubs database calls. The MongoDB and browser suites start temporary loopback services with synthetic credentials and their own database. They ignore the configured database URI. The first run may download MongoDB, or you can set [`MONGOMS_SYSTEM_BINARY`](https://typegoose.github.io/mongodb-memory-server/docs/api/config-options/) to a compatible local executable. The browser check builds into a temporary directory and uses installed Google Chrome or the Chromium executable specified by `CHROME_PATH`.
+The first suite stubs database calls. The MongoDB and browser suites start temporary loopback services with synthetic credentials and their own database. They ignore the configured database URI. The first run may download MongoDB, or you can set [`MONGOMS_SYSTEM_BINARY`](https://typegoose.github.io/mongodb-memory-server/docs/api/config-options/) to a compatible local executable. The browser check builds into a temporary directory and uses installed Google Chrome or the Chromium executable specified by `CHROME_PATH`. It exercises the deployment check locally. Only the separate [deployment command](#3-test-before-inviting-students) targets the supplied hosts.
+
+Review current dependency advisories separately with `npm --prefix server audit` and `npm --prefix client audit`.
 
 ## Contributing
 

@@ -10,8 +10,8 @@ The repository has two independent npm packages. Both use JavaScript ES modules.
 
 | Package | Dependencies | Entry points |
 | --- | --- | --- |
-| `client/` | React and React DOM 18.3.1, React Router DOM 6.30.6, Vite 5.4.21, React plugin 4.7.0 | `index.html` loads `src/main.jsx`, which mounts `BrowserRouter` and imports `src/index.css`. |
-| `server/` | Express 4.22.3, express-rate-limit 8.7.6, Mongoose 8.24.8, jsonwebtoken 9.0.3, cors 2.8.6, dotenv 16.6.1 | `src/index.js` sets up CORS, JSON parsing and routers. `src/config/db.js` connects to MongoDB before the HTTP listener starts. |
+| `client/` | React and React DOM 18.3.1, React Router DOM 7.18.8, Vite 6.4.6, React plugin 4.7.0 | `index.html` loads `src/main.jsx`, which mounts `BrowserRouter` and imports `src/index.css`. |
+| `server/` | Express 4.22.3, express-rate-limit 8.7.6, Mongoose 9.13.6, MongoDB driver 7.9.1, jsonwebtoken 9.0.3, cors 2.8.6, dotenv 16.6.1 | `src/index.js` sets up CORS, JSON parsing and routers. `src/config/db.js` connects to MongoDB before the HTTP listener starts. |
 
 The browser uses `client/src/api.js` for JSON requests. `client/src/config.js` defaults to the relative base `/api`. In development, Vite proxies that path to the local API on port 5000. Express serves API routes only. The [Render Blueprint](render.yaml) defines separate static and API services with a browser route rewrite to `index.html`. The client uses `VITE_API_URL` for all API calls, including support. See [deployment setup](README.md#render-deployment) for origin and proxy requirements.
 
@@ -28,7 +28,7 @@ The browser uses `client/src/api.js` for JSON requests. `client/src/config.js` d
 | `/year/:year` | `Subjects.jsx` | Fetches on year or search text changes. Subject cards link by slug. |
 | `/subject/:slug` | `Subject.jsx` | Fetches a subject and its resources together. Search and category selection then run locally. |
 | `/admin` | `Admin.jsx` | After login, the Resources view resolves subject IDs to slugs for reads and refreshes after adding, editing or deleting a link. Cancel reloads the list. Changing subject or year resets editing. The support inbox filters private submissions by type. |
-| `/skills` | `AllSkills.jsx` | Six static skill cards with tags and levels. Detail links use `/skills/:skillId` and `SkillDetail.jsx` looks up the selected path in `skillsData.js`. |
+| `/skills` | `AllSkills.jsx` | Five static skill cards with tags and levels. Detail links use `/skills/:skillId` and `SkillDetail.jsx` looks up the selected path in `skillsData.js`. |
 | `/gate` | `Gate.jsx` | Static GATE 2027 CS page with a collapsed “See full syllabus” accordion containing ten numbered sections plus General Aptitude, expandable topic lists and a source link. |
 
 Skills, certification links and GATE topics are defined in the client. They are independent of the MongoDB catalog and require manual content updates.

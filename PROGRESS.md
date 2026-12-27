@@ -1,17 +1,25 @@
 # Project progress
 
+## 2026-12-27 Release checks and deployment guide
+
+Working tree on `main` after `ba430da`. [GitHub Actions](https://github.com/amit-1236/rtuNotes/actions/runs/52052933646) passed both installs, server suites, build and Chrome for that commit. The following changes are local and still need a hosted run.
+
+- Upgraded Mongoose and its MongoDB driver, React Router DOM and Vite after npm reported dependency advisories. Both full and production-only audits subsequently reported zero known vulnerabilities.
+- Added a [staging checklist](README.md#render-deployment) and a [read-only deployment check](client/checks/deployment.js). The browser suite exercises it with separate loopback origins and confirms rejection of a mismatched site origin. Five malformed or missing URL combinations were rejected at the command line.
+- Clean installs from the updated lockfiles, JavaScript syntax checks, all seven security groups, disposable MongoDB tests, the Vite build and the Chrome suite passed. A separate production-only API install retained 57 distinct subjects after two seeds into a new temporary database. Chrome also checked home, years, year 3 search, direct subject reload, About, GATE and all five skill card destinations. External files were outside the checks.
+
+Next, run CI on the updated commit and deploy to staging with a dedicated database. Verify the real HTTPS origins, database access, private workflows, proxy limits, backups and support retention. No hosted services or existing databases were changed.
+
 ## 2026-12-27 Support, resource editing and deployment preparation
 
-Working tree on `main` after `8d694d9`. Students can send all three support forms to MongoDB. The admin dashboard includes a private, filterable inbox and resource editing with cancel, conflict recovery and legacy unit handling. Added API readiness, a [Render Blueprint](render.yaml), [CI checks](.github/workflows/checks.yml) and [local verification commands](README.md#verification).
+Committed in `ba430da`. Students can send all three support forms to MongoDB. The admin dashboard includes a private, filterable inbox and resource editing with cancel, conflict recovery and legacy unit handling. Added API readiness, a [Render Blueprint](render.yaml), [CI checks](.github/workflows/checks.yml) and [local verification commands](README.md#verification).
 
 | Check | Result and scope |
 | --- | --- |
 | Clean install and build | Installed both packages from lockfiles in a fresh copy without local settings. The Vite production build, JavaScript syntax checks and seven isolated HTTP test groups passed. |
 | Disposable MongoDB | Tested public catalog reads, authorized and denied writes, concurrent and stale edits, missing and null units, rejected database writes, invalid legacy links, readiness after disconnect and private support pagination. A separate production-only install started successfully. Two seeds against a new temporary database retained 57 distinct slugs. |
 | Headless Chrome | Used a production client build and a separate loopback API origin. Verified three submissions, draft recovery after a network failure, inbox filtering, session rejection, login, logout, year switching, add, edit, cancel, stale draft recovery, delete and the updated student resource without duplication. Checked dark desktop and light mobile dashboard layouts. |
-| Deployment | Validated the Blueprint against Render's published JSON schema. Ran the workflow commands locally. No hosted deployment or CI run took place. No existing database was seeded or modified. |
-
-Next, verify both HTTPS origins, database permissions, proxy hops and rate limits in staging. Decide on support data retention and review legacy links in the intended database before launch.
+| Deployment | Validated the Blueprint against Render's published JSON schema. Ran the workflow commands locally. Hosted checks passed after the push. No hosted deployment took place and no existing database was seeded or modified. |
 
 ## 2026-12-26 API and admin security
 
@@ -72,10 +80,10 @@ The existing [client guide](client/AGENTS.md) was also untracked. The review pre
 | --- | --- |
 | Admin deployment | Confirm proxy settings and production credentials. Rate limiting is process-local. |
 | Errors and search | `Subjects.jsx` shows a blank list on failure, and `Subject.jsx` reports every fetch failure as a missing subject. Earlier requests can overwrite newer search results. |
-| Navigation | The skill detail route now exists. Card destinations still need browser checks. There is no catch-all route. The Support Us footer fragment still lacks a target. |
+| Navigation | All five skill cards reached their detail pages in Chrome. There is no catch-all route. The Support Us footer fragment still lacks a target. |
 | Metadata and previews | PYQ labels still depend on title wording. A recognized preview URL can still be blocked by its host. |
 | Accessibility and upkeep | `Subject.jsx` nests a main landmark inside the app's main area. Category tabs lack arrow-key navigation and complete panel associations. `Home.jsx` contains an unused skill list and GATE import. |
-| Setup and tests | The hosted CI workflow is unverified. Neither package defines a lint script. |
+| Setup and tests | Neither package defines a lint script. |
 
 ## Verification on 2026-12-16
 
