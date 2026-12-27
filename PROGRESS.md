@@ -1,14 +1,29 @@
 # Project progress
 
+## 2026-12-27 Mobile Home and Skills compact layout
+
+Added a mobile-only `@media (max-width: 600px)` block to [client/src/index.css](client/src/index.css) without modifying desktop (`> 600px`) styles or JSX:
+
+- **Skills (`/skills`, `/skills/:skillId`):** Scoped compact 1-column cards under `.skill-section` (removed `min-height: 215px`, `min-height: 70px` description lock, `width: 90%`, and oversized grid gaps/padding).
+- **Home (`/`):** Compacted `.hero` spacing and headings, arranged `.home-section .grid.four` (Academic Years and Certifications) and `.tech-skills-grid` (keeping the original `TechSkills.jsx` images at `82px` height with `object-fit: cover`) into 2-column grids, kept `.chip-logo` auto-sized so logos stay unclipped, and compacted `.gate-promo` while hiding `.gate-promo p`, `.gate-orbit`, and `.gate-float` on mobile.
+
+`npm --prefix client run build` succeeded (`61 modules transformed`). Headless Chrome and `mongod` were not available in this environment, so `npm --prefix client run test:browser` and live mobile/desktop screenshots were not run. Next, check `/`, `/skills`, `/skills/ai-ml`, and `/years` in mobile Chrome (360 px) and desktop (1280 px) in both dark and light themes.
+
+## 2026-12-27 Render deployment verification
+
+Both Render services reported successful deployments for `02280ad`. [GitHub Actions](https://github.com/amit-1236/rtuNotes/actions/runs/52061661560) passed. The [deployment check](client/checks/deployment.js) passed against the public HTTPS services, including API health, database readiness, support form preflight, anonymous inbox denial, the year 3 list and direct subject navigation.
+
+The public API returned 57 distinct subjects across years 1–4 (12, 16, 22 and 7). Ten links were visible across two subjects. Signed-out Chrome at 390 px confirmed six resources for Operating System and four for Compiler Design. External files were not opened. No credentials were used, forms submitted or data changed.
+
+Next, verify file access while signed out and add materials to the remaining subjects. Test authenticated changes, form delivery and per-IP limits with disposable staging data. Database permissions, backups and support retention still need review. This handoff and the roadmap update are local.
+
 ## 2026-12-27 Release checks and deployment guide
 
-Working tree on `main` after `ba430da`. [GitHub Actions](https://github.com/amit-1236/rtuNotes/actions/runs/52052933646) passed both installs, server suites, build and Chrome for that commit. The following changes are local and still need a hosted run.
+Committed in `02280ad`. [GitHub Actions](https://github.com/amit-1236/rtuNotes/actions/runs/52052933646) also passed both installs, server suites, build and Chrome for the preceding commit `ba430da`.
 
 - Upgraded Mongoose and its MongoDB driver, React Router DOM and Vite after npm reported dependency advisories. Both full and production-only audits subsequently reported zero known vulnerabilities.
 - Added a [staging checklist](README.md#render-deployment) and a [read-only deployment check](client/checks/deployment.js). The browser suite exercises it with separate loopback origins and confirms rejection of a mismatched site origin. Five malformed or missing URL combinations were rejected at the command line.
 - Clean installs from the updated lockfiles, JavaScript syntax checks, all seven security groups, disposable MongoDB tests, the Vite build and the Chrome suite passed. A separate production-only API install retained 57 distinct subjects after two seeds into a new temporary database. Chrome also checked home, years, year 3 search, direct subject reload, About, GATE and all five skill card destinations. External files were outside the checks.
-
-Next, run CI on the updated commit and deploy to staging with a dedicated database. Verify the real HTTPS origins, database access, private workflows, proxy limits, backups and support retention. No hosted services or existing databases were changed.
 
 ## 2026-12-27 Support, resource editing and deployment preparation
 
