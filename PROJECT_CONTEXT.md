@@ -1,6 +1,6 @@
 # Bade Bhaiya 10.com project context
 
-Engineering students browse four academic years, search for a subject and open notes, books, previous-year question papers (PYQs), syllabi and other links. An admin maintains those links. The data model organizes subjects by **year** and some materials by **unit**. There is no semester field or student account model.
+Engineering students browse four academic years, search for a subject and open notes, books, previous-year question papers (PYQs), syllabi and other links. An admin maintains those links. The catalog organizes subjects by **year** and some materials by **unit**. Only material requests collect a semester. There is no student account model.
 
 See [PROGRESS.md](PROGRESS.md) for verification and issues, [ROADMAP.md](ROADMAP.md) for proposals and [AGENTS.md](AGENTS.md) for development instructions.
 
@@ -13,7 +13,7 @@ The repository has two independent npm packages. Both use JavaScript ES modules.
 | `client/` | React and React DOM 18.3.1, React Router DOM 6.30.6, Vite 5.4.21, React plugin 4.7.0 | `index.html` loads `src/main.jsx`, which mounts `BrowserRouter` and imports `src/index.css`. |
 | `server/` | Express 4.22.3, express-rate-limit 8.7.6, Mongoose 8.24.8, jsonwebtoken 9.0.3, cors 2.8.6, dotenv 16.6.1 | `src/index.js` sets up CORS, JSON parsing and routers. `src/config/db.js` connects to MongoDB before the HTTP listener starts. |
 
-The browser uses `client/src/api.js` for JSON requests. `client/src/config.js` defaults to the relative base `/api`. In development, Vite proxies that path to the local API on port 5000. Express serves API routes only. A separate production host would need to serve the client build, handle direct navigation to browser routes and make the API reachable. No deployment setup is checked in.
+The browser uses `client/src/api.js` for JSON requests. `client/src/config.js` defaults to the relative base `/api`. In development, Vite proxies that path to the local API on port 5000. Express serves API routes only. The [Render Blueprint](render.yaml) defines separate static and API services with a browser route rewrite to `index.html`. The client uses `VITE_API_URL` for all API calls, including support. See [deployment setup](README.md#render-deployment) for origin and proxy requirements.
 
 ## Client routes
 
@@ -23,11 +23,11 @@ The browser uses `client/src/api.js` for JSON requests. `client/src/config.js` d
 | --- | --- | --- |
 | `/` | `Home.jsx` | Start Exploring opens year 3. The page reuses `YearCards`, promotes GATE, links to four certification platforms with logos from `client/public/logos/`, and renders four `TechSkills` previews. |
 | `/about` | `About.jsx` | Public About Us page linked from the header and footer. Explains the name and purpose of the project and links to `/years`, `/gate` and `/skills`. It uses a local illustration and needs no API calls. |
-| `/contact`, `/request-notes`, `/report-issue` | `components/SupportForm.jsx` | Shared responsive form for messages, material requests and issue reports. The client posts to `/api/support` by default. The local Express app has no matching handler. |
+| `/contact`, `/request-notes`, `/report-issue` | `components/SupportForm.jsx` | Sends a contact message, material request or issue report to the support API. Reports can prefill a resource ID and URL from the query string. Drafts survive failed submissions. |
 | `/Years` | `components/Years.jsx` | Renders cards for years 1–4 from client configuration. Links using lowercase `/years` also match. |
 | `/year/:year` | `Subjects.jsx` | Fetches on year or search text changes. Subject cards link by slug. |
 | `/subject/:slug` | `Subject.jsx` | Fetches a subject and its resources together. Search and category selection then run locally. |
-| `/admin` | `Admin.jsx` | Shows login or the resource form and list. Reads subjects by year, resolves the selected ID to a slug for retrieval, and refreshes the list after adding or deleting a link. |
+| `/admin` | `Admin.jsx` | After login, the Resources view resolves subject IDs to slugs for reads and refreshes after adding, editing or deleting a link. Cancel reloads the list. Changing subject or year resets editing. The support inbox filters private submissions by type. |
 | `/skills` | `AllSkills.jsx` | Six static skill cards with tags and levels. Detail links use `/skills/:skillId` and `SkillDetail.jsx` looks up the selected path in `skillsData.js`. |
 | `/gate` | `Gate.jsx` | Static GATE 2027 CS page with a collapsed “See full syllabus” accordion containing ten numbered sections plus General Aptitude, expandable topic lists and a source link. |
 
@@ -47,12 +47,13 @@ The built-in image generator produced the [study illustration](client/public/abo
 
 ## Persistence and catalog identity
 
-The two Mongoose models live in `server/src/models/`. A subject can have many resources. The public URL uses the subject slug, while each resource stores the subject's MongoDB `_id`.
+The Mongoose models live in `server/src/models/`. A subject can have many resources. The public URL uses the subject slug, while each resource stores the subject's MongoDB `_id`.
 
 | Model | Fields and constraints |
 | --- | --- |
 | `Subject` | Required strings `name` and `slug`. The schema declares a unique index on `slug`. Required numeric `year` has minimum 1 and maximum 4. Numeric `order` defaults to 0. |
 | `Resource` | Required `subject` ObjectId referencing `Subject`, trimmed required string `title`, required string `url`. Optional numeric `unit` accepts 1–5. `type` accepts `notes` (default), `book`, `pyq`, `syllabus` or `link`. Mongoose adds `createdAt` and `updatedAt`. |
+| `Support` | Timestamped contact, request and report records with an index on type and descending ID. Contact details and messages are private. No automatic expiry, email or attachment storage. |
 
 `server/src/data/subjects.js` contains 57 seed entries across years 1–4 (12, 16, 22 and 7 respectively). These counts describe the source catalog. The live database can differ.
 
@@ -60,26 +61,37 @@ The two Mongoose models live in `server/src/models/`. A subject can have many re
 
 ## HTTP API
 
-Startup requires the five nonempty database, origin, admin and signing settings in [README.md](README.md). Only the configured browser origin is allowed. Requests without an Origin header still require authorization for writes. The JSON limit is 32 KiB. Invalid input returns 400, oversized bodies 413 and unexpected failures a generic 500 JSON message.
+Startup requires the five nonempty database, origin, admin and signing settings in [README.md](README.md). Only the configured browser origin is allowed. Requests without an Origin header still require authorization for resource writes and inbox reads. The JSON limit is 32 KiB. Invalid input returns 400, oversized bodies 413 and unexpected failures a generic 500 JSON message.
 
-The health handler lives in `server/src/index.js`. Other paths map to `auth.js`, `subjects.js` and `resources.js` in `server/src/routes/`.
+Liveness and readiness handlers live in `server/src/index.js`. Other paths map to `auth.js`, `subjects.js`, `resources.js` and `support.js` in `server/src/routes/`.
 
 | Method and path | Access | Request and current response |
 | --- | --- | --- |
 | `GET /api/health` | Public | Returns `{ ok: true }`. It does not query MongoDB. |
+| `GET /api/ready` | Public | Returns 200 when Mongoose reports a connected state and 503 otherwise. It does not perform a query. |
 | `POST /api/auth/login` | Public | Compares submitted admin credentials with private server configuration. Returns a signed JWT on success or 401 on mismatch. Ten failed attempts per IP in 15 minutes trigger 429. Counters are local to the process. |
 | `GET /api/auth/session` | Admin | Returns `{ ok: true }` for an authorized session. |
 | `GET /api/subjects` | Public | Optional `year` accepts 1–4. Optional `q` (up to 150 characters) matches escaped, case-insensitive name text. Returns an array sorted by year, then order, ascending. |
 | `GET /api/subjects/:slug` | Public | Returns `{ subject, resources }` with newest resources first, omitting legacy links that fail HTTP(S) URL validation, or 404 for an unknown slug. |
 | `POST /api/resources` | Admin | Returns the created document with 201. |
-| `PUT /api/resources/:id` | Admin | Validates the merged document and returns it after saving. Missing records return 404. No client edit flow exists. |
+| `PUT /api/resources/:id` | Admin | Validates the merged document and returns it after saving. Missing records return 404. A stale edit returns 409. |
 | `DELETE /api/resources/:id` | Admin | Returns `{ ok: true }` on deletion or 404 if missing. |
+| `POST /api/support` | Public | JSON only. Stores a validated submission and returns 201 with `{ ok: true }`. Ten attempts per IP per 15 minutes per server process, then 429. |
+| `GET /api/support` | Admin | Returns `{ items, next }` with up to 20 records in descending ID order. Optional `type` filters the list. Pass the last page's `next` as `before` for older entries. A null cursor ends the list. |
 
-Writes accept only `subject` (existing subject ID), `title` (up to 300 characters), `url` (absolute HTTP or HTTPS without credentials, up to 4096 characters), `type` and `unit`. Only notes and books accept numbered units. Omitted units and explicit null remain distinct. Updates use optimistic concurrency and return 409 for version conflicts.
+Resource writes accept `subject` (existing subject ID), `title` (up to 300 characters), `url` (absolute HTTP or HTTPS without credentials, up to 4096 characters), `type` and `unit`. Only notes and books accept numbered units. Omitted units and explicit null remain distinct. The editor preserves absent units with **From title**. PUT also accepts a nonnegative integer `version` as a precondition. The dashboard sends the displayed resource's `__v` to detect stale drafts, and Mongoose checks for changes during save.
+
+### Support submissions
+
+All modes require a string `type` and a nonblank `message` of at most 3,000 characters. The API rejects unknown fields and fields for other modes. See [Support.js](server/src/models/Support.js) for string limits and allowed issue types.
+
+- `contact` requires `name`, `email` and a free-text `subject`.
+- `request` adds required `university`, `branch`, integer `semester` (1–8) and `resourceType` (`Notes`, `PYQ` or `Syllabus`) to the contact fields.
+- `report` requires `issueType`. Optional fields are `email`, a 24-digit hexadecimal `resourceId` and a credential-free HTTP(S) `resourceUrl`. The inbox renders the submitted URL as text.
 
 ### Authentication and authorization
 
-Login issues a seven-day JWT with an admin role. The admin page verifies a saved token with the session endpoint before showing the panel. Only the session check and writes send bearer credentials. Logout or a rejected admin session clears the stored token and unmounts the panel. Changing years resets the selected subject and resource list. There is no refresh or server-side revocation endpoint.
+Login issues a seven-day JWT with an admin role. The admin page verifies a saved token with the session endpoint before showing the panel. Only the session check, resource writes and inbox reads send bearer credentials. Logout or a rejected admin session clears the stored token and unmounts the panel. Changing years resets the selected subject and resource list. There is no refresh or server-side revocation endpoint.
 
 All three resource write routes run `server/src/middleware/auth.js`. It requires a valid HS256 bearer JWT with an expiry (401 on failure) and the admin role (403 otherwise). Public reads need no login. There is no database-backed user management.
 

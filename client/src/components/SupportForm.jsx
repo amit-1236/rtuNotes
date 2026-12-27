@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { submitSupport } from "../api";
 
 const paths = {
   "/contact": "contact",
@@ -26,11 +27,9 @@ function httpUrl(value) {
 // Works on the three footer routes, or pass type="report", "request" or "contact" inside a Router.
 export default function SupportForm({ type, endpoint, allowScreenshots = false }) {
   const { pathname, search } = useLocation();
-  const mode = type ?? paths[pathname.replace(/\/+$/, "")] ?? "contact";
+  const mode = type ?? paths[pathname.toLowerCase().replace(/\/+$/, "")] ?? "contact";
   if (!Object.hasOwn(modes, mode)) throw new Error("Unsupported support form type");
-  const base = (import.meta.env?.VITE_BASE_URL || "").replace(/\/+$/, "");
-  const api = endpoint || base + (base.endsWith("/api") ? "/support" : "/api/support");
-  return <FormBody key={mode + search} mode={mode} api={api}
+  return <FormBody key={mode + search} mode={mode} api={endpoint}
     query={new URLSearchParams(search)} allowScreenshots={allowScreenshots} />;
 }
 
@@ -41,7 +40,7 @@ function FormBody({ mode, api, query, allowScreenshots }) {
   const report = mode === "report";
   const pending = status === "sending";
   const [title, action, hint] = modes[mode];
-  const resourceId = report ? query.get("resourceId")?.trim() : "";
+  const resourceId = report && query.get("resourceId")?.trim().match(/^[a-f\d]{24}$/i)?.[0];
   const resourceUrl = report ? httpUrl(query.get("resourceUrl")) : "";
 
   async function submit(event) {
@@ -84,18 +83,10 @@ function FormBody({ mode, api, query, allowScreenshots }) {
     lock.current = true;
     setStatus("sending");
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
+    // A sleeping pilot API can take about a minute to start.
+    const timer = setTimeout(() => controller.abort(), 90000);
     try {
-      const response = await fetch(api, { method: "POST", ...options, signal: controller.signal });
-      if (response.status === 429) throw new Error("Too many submissions. Please wait before trying again.");
-      if (!response.ok) throw new Error("The server could not accept this form. Please try again later.");
-      if (response.status !== 204) {
-        const result = await response.json().catch(() => null);
-        if (!result || typeof result !== "object" || Array.isArray(result) ||
-            result.success === false || result.ok === false || result.error) {
-          throw new Error("We couldn't confirm your submission. Your draft is still here.");
-        }
-      }
+      await submitSupport(api, options, controller.signal);
       setStatus("sent");
     } catch (err) {
       setStatus("idle");
@@ -124,7 +115,8 @@ function FormBody({ mode, api, query, allowScreenshots }) {
           <fieldset disabled={pending}>
             {!report && <label>Your name<input name="name" autoComplete="name" maxLength={100} required /></label>}
             <label className={report ? "wide" : ""}>Email{report && " (optional)"}
-              <input type="email" name="email" autoComplete="email" maxLength={254} required={!report} />
+              <input type="email" name="email" autoComplete="email" maxLength={254} required={!report}
+                pattern=".+@.+\..+" title="Enter an email address with a domain, such as name@example.com." />
             </label>
             {mode === "request" && <>
               <label>University<input name="university" placeholder="e.g. RTU" maxLength={120} required /></label>
@@ -158,6 +150,7 @@ function FormBody({ mode, api, query, allowScreenshots }) {
             <label className="wide">{report ? "What went wrong?" : "Message"}
               <textarea name="message" placeholder={hint} rows={5} maxLength={3000} required />
             </label>
+            <small className="wide">Your submission is stored for the site admin to review. Leave out passwords and private links.</small>
             {error && <div role="alert" className="wide">{error}</div>}
             <button className="btn wide" type="submit">{pending ? "Sending…" : action}</button>
           </fieldset>

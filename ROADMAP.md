@@ -6,15 +6,14 @@ These are proposed priorities based on the [reviewed issues](PROGRESS.md). They 
 
 | Work | Done when |
 | --- | --- |
-| Verify production deployment | Confirm the exact client origin, production credentials and trusted proxy configuration. Check login throttling through the host and use a shared counter store before scaling to multiple processes. |
-| Verify persistence | Exercise authorized writes on a disposable MongoDB database, including concurrent edits, legacy unit handling and database failures. Review legacy links omitted by URL validation. |
+| Verify production deployment | Test the [Blueprint](render.yaml) in staging. Confirm both HTTPS origins, database access and trusted proxy configuration. Check login and form throttling through the host and use a shared counter store before scaling to multiple processes. |
+| Review production data | Review legacy links omitted by URL validation, verify backups and decide how long to keep support submissions and how to remove them. |
 
 ## P1 — Complete existing workflows and make them testable
 
 | Work | Done when |
 | --- | --- |
-| Establish repeatable checks | Extend server security tests with automated browser coverage for admin year changes, catalog filtering, slug lookup and resource grouping. Run the client build and checks in CI using isolated data. Verify the README setup on a fresh checkout. |
-| Finish resource editing | Connect the PUT endpoint through `client/src/api.js` and `Admin.jsx`. Verify save, cancel, error recovery and refreshed student views without creating a duplicate. |
+| Verify hosted checks | Confirm the first [CI run](.github/workflows/checks.yml) installs both packages and completes the API, database, browser and build checks on a hosted runner. |
 | Improve student search and navigation | Distinguish loading, no matches, missing subjects and request failures. Keep the latest search result when responses arrive out of order. Verify skill cards resolve to the correct detail pages. Add an unknown-route view with a way home. |
 | Resolve remaining placeholder links | Give the Support Us footer link and the generic GitHub link real destinations or hide them. Verify both from home and nested pages. |
 | Check accessibility and mobile use | Use one main landmark, labeled controls and keyboard-operable category tabs with associated panels. Check focus, the PYQ table and document cards on narrow screens. |
@@ -22,6 +21,6 @@ These are proposed priorities based on the [reviewed issues](PROGRESS.md). They 
 ## P2 — Improve catalog quality and maintainability
 
 - **Clarify resource metadata.** Unassigned/all-unit notes and books (`unit: null`) and legacy single-unit title fallbacks are now supported; decide whether to store PYQ paper year and exam type explicitly and test both old and new data.
-- **Make catalog changes safer.** Preview added, renamed and retired slugs before seeding. Demonstrate that a rename preserves resource associations and that rerunning the seed creates no duplicate subjects.
+- **Make catalog changes safer.** Preview added, renamed and retired slugs before seeding. Demonstrate that a rename preserves resource associations.
 - **Consolidate static content.** Remove unused skill data and imports, reconcile shared skill descriptions, and review overlapping CSS rules. Check the GATE text and source link together when changing the exam year.
 - **Verify external resources.** Check representative Drive, PDF and ordinary links, including files that refuse embedding. Keep an accessible way to open each original link and avoid promising a download the site cannot control.

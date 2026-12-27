@@ -1125,26 +1125,143 @@ select option {
     margin-bottom: 16px
 }
 
-.row {
+.admin-dashboard {
+    max-width: 800px;
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+}
+
+.admin-bar,
+.admin-actions,
+.admin-switch,
+.admin-dashboard .row {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-bar,
+.admin-dashboard .row {
     justify-content: space-between;
-    padding: 10px 0;
+}
+
+.admin-dashboard h1 {
+    font-size: clamp(1.35rem, 4vw, 2rem);
+    letter-spacing: -.035em;
+}
+
+.admin-switch {
+    margin: 20px 0;
+    gap: 8px;
+}
+
+.admin-switch button,
+.admin-action,
+.admin-dashboard .danger {
+    padding: 9px 12px;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: .85rem;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+.admin-switch button[aria-pressed="true"] {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.admin-dashboard button:enabled:hover {
+    box-shadow: 0 0 0 1px var(--primary);
+}
+
+.admin-dashboard button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.admin-dashboard :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.admin-panel {
+    padding: clamp(16px, 4vw, 30px);
+}
+
+.admin-panel h2 {
+    margin-bottom: 18px;
+    font-size: 1.35rem;
+}
+
+.resource-editor {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.resource-editor .wide {
+    grid-column: 1 / -1;
+}
+
+.resource-editor label {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.admin-panel :is(input, select) {
+    min-width: 0;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.admin-actions select {
+    max-width: 240px;
+}
+
+.admin-dashboard .row,
+.support-item {
+    margin-top: 14px;
+    padding-top: 14px;
     border-top: 1px solid var(--border);
     font-size: .9rem
 }
 
-.danger,
-.link-btn {
-    background: none;
-    border: 0;
-    color: #ff6b6b;
-    cursor: pointer;
-    font-family: inherit
+.admin-dashboard .row > :first-child {
+    flex: 1 1 220px;
 }
 
-.link-btn {
-    margin-top: 16px;
-    color: var(--muted)
+.admin-dashboard .danger {
+    color: #ff9696;
+}
+
+.support-item strong {
+    color: var(--primary);
+}
+
+.support-item h3,
+.support-message,
+.admin-panel > p {
+    margin-top: 10px;
+}
+
+.support-message {
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .resource-editor { grid-template-columns: minmax(0, 1fr); }
+    .admin-switch button { flex: 1; padding-inline: 5px; }
 }
 
 .subject-intro {
@@ -2280,7 +2397,7 @@ select option {
 }
 
 [data-theme="light"] .bb-support { color-scheme: light; }
-[data-theme="light"] :is(.bb-support [role="alert"], .link-btn) { color: #a11a25; }
+[data-theme="light"] :is(.bb-support [role="alert"], .admin-dashboard .danger) { color: #a11a25; }
 
 [data-theme="light"] :is(.tech-heading p, .tech-skill-content p) {
     color: var(--muted);

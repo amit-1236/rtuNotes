@@ -8,12 +8,13 @@ This repository is the React client for the Bade Bhaiya application. `src/` cont
 
 Run commands from the client directory:
 
-- `npm install` installs dependencies from `package-lock.json`.
+- `npm ci` installs dependencies from `package-lock.json`.
 - `npm run dev` starts the Vite development server with hot reload.
 - `npm run build` creates the production bundle in `dist/`.
-- `npm run preview` serves the production build locally; run `npm run build` first.
+- `npm run preview` serves the production build locally after `npm run build`.
+- `npm run test:browser` builds a temporary production client and exercises it in Chrome with a separate local API and disposable MongoDB. Install both packages first. See [verification](../README.md#verification).
 
-No test or lint scripts are currently defined in `package.json`. Check a change in the browser during development and run the production build before submitting when practical.
+No lint script is defined. Check a change in the browser during development and run the production build before submitting when practical.
 
 ## Coding Style & Naming Conventions
 
@@ -21,7 +22,7 @@ Use the existing JavaScript and JSX style: two-space indentation, ES module impo
 
 ## Testing Guidelines
 
-There is no configured automated test framework or coverage threshold. For UI changes, exercise the relevant route and interaction in the development server. For API-backed pages, verify expected behavior with the local backend available. Confirm `npm run build` succeeds for changes that affect application code.
+The browser checks in `checks/browser.js` use Playwright Core and Node's test runner. Extend coverage for changed workflows and manually exercise any remaining routes in the development server. Confirm `npm run build` succeeds for changes that affect application code.
 
 ## Commit & Pull Request Guidelines
 

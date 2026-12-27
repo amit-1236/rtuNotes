@@ -1,6 +1,6 @@
 # Bade Bhaiya repository guide
 
-Bade Bhaiya helps engineering students find study materials by year and subject. The React client displays external resource links. An Express API stores their metadata in MongoDB and protects writes with admin authentication.
+Bade Bhaiya helps engineering students find study materials by year and subject. The React client displays external resource links. An Express API stores their metadata and support submissions in MongoDB. Resource writes and support inbox reads require admin authentication.
 
 ## Start a session
 
@@ -22,10 +22,13 @@ Run commands from the repository root. Each package has its own manifest and loc
 - Keep routes in `client/src/App.jsx`, screens in `client/src/pages/`, shared UI in `client/src/components/` and requests in `client/src/api.js`. Reuse the theme variables in `client/src/index.css` and check other consumers of shared selectors.
 - Mount Express routes in `server/src/index.js`. Keep handlers in `server/src/routes/` and schemas in `server/src/models/`. Preserve `requireAdmin` on resource writes. Wrap async Express 4 routes with `handle` from `server/src/middleware/errors.js`.
 - Trace resource changes through the schema, handlers, client API, `Admin.jsx` and `Subject.jsx`. Check legacy records without a unit. Keep public subject slugs distinct from the database IDs used for writes.
+- Keep support fields in sync across `SupportForm.jsx`, the support model and routes, and `SupportInbox.jsx`. Keep student submissions private. Use synthetic messages and contacts for tests.
 - Edit the catalog in `server/src/data/subjects.js`. Confirm the intended database before running `npm --prefix server run seed`. A changed slug can create a second subject. Plan how to preserve existing resource references before renaming or moving subjects.
 
 ## Verify and hand off
 
-- Run `npm --prefix server test` for isolated HTTP security checks. The suite uses temporary loopback ports and replaces database calls. Neither package defines a lint script. For UI changes, run `npm --prefix client run build` and exercise the affected routes in a browser. For server changes run `node --check <file>` on each changed file. With a development database, check `GET /api/health` and affected endpoints, including authorized and unauthorized writes using disposable records.
+- Run `npm --prefix server test` for isolated HTTP security checks with stubbed database calls. Run `npm --prefix server run test:mongo` for disposable MongoDB coverage. For server changes run `node --check <file>` on each changed file.
+- For UI changes run `npm --prefix client run build` and `npm --prefix client run test:browser`, then exercise any affected routes outside the automated coverage. See [verification](README.md#verification) for Chrome and MongoDB prerequisites. The tests use temporary loopback ports. Neither package defines a lint script.
+- Keep [render.yaml](render.yaml) aligned with the build commands and `/api/ready`. Verify hosted origins and trusted proxy hops separately. Keep secrets in private service settings.
 - Maintain these four root documents in the same change as the work they describe. Update this guide for workflow or convention changes, `PROJECT_CONTEXT.md` for behavior and contracts, `PROGRESS.md` for work and verification, and `ROADMAP.md` for changed priorities or resolved items. Leave unaffected sections alone.
 - Date substantive handoffs. Record checks run, their scope, remaining gaps and the next concrete step. Distinguish working-tree changes from committed work and proposals from implemented behavior. Review links and remove stale or contradictory status claims.

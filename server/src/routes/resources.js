@@ -26,13 +26,21 @@ router.param("id", (req, res, next, id) => {
 });
 
 const write = handle(async (req, res) => {
-  if (!validBody(req.body)) return res.status(400).json({ message: "Invalid resource fields" });
   const { id } = req.params;
+  const { version, ...fields } = req.body || {};
+  if (!validBody(fields) || (version !== undefined &&
+      (!id || !Number.isSafeInteger(version) || version < 0))) {
+    return res.status(400).json({ message: "Invalid resource fields" });
+  }
   const resource = id ? await Resource.findById(id) : new Resource();
   if (!resource) return res.status(404).json({ message: "Resource not found" });
+  // Cover edits since the form opened. Mongoose also checks for races during save.
+  if (version !== undefined && version !== (resource.__v ?? 0)) {
+    return res.status(409).json({ message: "Resource changed. Cancel and reopen the latest version." });
+  }
 
   // Validate the merged document, including an existing unit on a type-only edit.
-  resource.set(req.body);
+  resource.set(fields);
   await resource.validate();
   if (!await Subject.exists({ _id: resource.subject })) {
     return res.status(400).json({ message: "Unknown subject" });

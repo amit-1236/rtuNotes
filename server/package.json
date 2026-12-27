@@ -6,7 +6,8 @@
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "seed": "node src/seed.js",
-    "test": "node --test"
+    "test": "node --test",
+    "test:mongo": "node --test checks/mongo.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
@@ -15,5 +16,8 @@
     "express-rate-limit": "^8.7.6",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.5.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "^12.1.0"
   }
 }
