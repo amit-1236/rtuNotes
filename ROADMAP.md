@@ -6,14 +6,13 @@ These are proposed priorities based on the [reviewed issues](PROGRESS.md). They 
 
 | Work | Done when |
 | --- | --- |
-| Verify hosted writes and rate limits | Use disposable staging data to check admin edits and private form delivery. Confirm trusted proxy configuration and independent per-IP limits through the host. Use a shared counter store before scaling to multiple processes. |
-| Review production data | Review legacy links omitted by URL validation, verify backups and decide how long to keep support submissions and how to remove them. |
+| Preserve rate limits when scaling | Recheck trusted proxies if the hosting path changes. Use a shared counter store before scaling to multiple processes. |
+| Review production data | Review legacy links omitted by URL validation and decide how long to keep support submissions and how to remove them. |
 
 ## P1 — Complete existing workflows and make them testable
 
 | Work | Done when |
 | --- | --- |
-| Complete the public catalog | Verify that signed-out students can open the existing links for Operating System and Compiler Design. Add and check materials for the other subjects, starting with the next courses students need. |
 | Improve student search and navigation | Distinguish loading, no matches, missing subjects and request failures. Keep the latest search result when responses arrive out of order. Add an unknown-route view with a way home. |
 | Resolve remaining placeholder links | Give the Support Us footer link and the generic GitHub link real destinations or hide them. Verify both from home and nested pages. |
 | Check accessibility and mobile use | Use one main landmark, labeled controls and keyboard-operable category tabs with associated panels. Check focus, the PYQ table and document cards on narrow screens. |
@@ -24,3 +23,7 @@ These are proposed priorities based on the [reviewed issues](PROGRESS.md). They 
 - **Make catalog changes safer.** Preview added, renamed and retired slugs before seeding. Demonstrate that a rename preserves resource associations.
 - **Consolidate static content.** Remove unused skill data and imports, reconcile shared skill descriptions, and review overlapping CSS rules. Check the GATE text and source link together when changing the exam year.
 - **Verify external resources.** Check representative Drive, PDF and ordinary links, including files that refuse embedding. Keep an accessible way to open each original link and avoid promising a download the site cannot control.
+
+## Deferred content updates
+
+The owner will add study materials for the remaining subjects through the live admin panel as time permits.

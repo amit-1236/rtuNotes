@@ -1,5 +1,21 @@
 # Project progress
 
+## 2026-12-27 Browser tab icon
+
+Added the [orange book favicon](client/public/favicon.svg) to the client entry HTML in the working tree after `a17ad26`. The production build and Chrome suite passed, including decoding the favicon from `/year/3`. In development, Chrome loaded the SVG on `/`, `/about`, `/years` and `/skills/ai-ml`. Checked its appearance at 16, 24, 32, 48 and 96 px on light and dark backgrounds.
+
+The change is local. After the next static site deployment, check the browser tab on the hosted site.
+
+## 2026-12-27 Launch checklist follow-up
+
+The owner reported completing admin login and resource editing, all three support form tests, existing study link checks, production rate limiting and database backup verification. The owner will add materials for the remaining subjects later. This local handoff follows `a17ad26`.
+
+The seven HTTP test groups, disposable MongoDB suite and Chrome workflow passed locally with synthetic data. Together they covered login, editing, all three submissions, inbox access and rate limits.
+
+The [read-only deployment check](client/checks/deployment.js) passed on Render for health, readiness, support preflight, anonymous inbox denial, the year 3 list and a direct subject page load. The live catalog still returned 10 links across two third-year subjects out of 57 subjects total, the same counts as the earlier check. Counts alone cannot confirm which links changed.
+
+When the owner adds a new link through the hosted admin panel, check that it opens from the subject page while signed out. No live edits or form submissions were made in this follow-up. Production rate limits, backups and external file access were not independently retested.
+
 ## 2026-12-27 Mobile Home and Skills compact layout
 
 Added a mobile-only `@media (max-width: 600px)` block to [client/src/index.css](client/src/index.css) without modifying desktop (`> 600px`) styles or JSX:
@@ -15,7 +31,7 @@ Both Render services reported successful deployments for `02280ad`. [GitHub Acti
 
 The public API returned 57 distinct subjects across years 1–4 (12, 16, 22 and 7). Ten links were visible across two subjects. Signed-out Chrome at 390 px confirmed six resources for Operating System and four for Compiler Design. External files were not opened. No credentials were used, forms submitted or data changed.
 
-Next, verify file access while signed out and add materials to the remaining subjects. Test authenticated changes, form delivery and per-IP limits with disposable staging data. Database permissions, backups and support retention still need review. This handoff and the roadmap update are local.
+See the [launch checklist follow-up](#2026-12-27-launch-checklist-follow-up) for subsequent checks and outstanding work.
 
 ## 2026-12-27 Release checks and deployment guide
 
@@ -93,7 +109,7 @@ The existing [client guide](client/AGENTS.md) was also untracked. The review pre
 
 | Area | Evidence and impact |
 | --- | --- |
-| Admin deployment | Confirm proxy settings and production credentials. Rate limiting is process-local. |
+| Admin deployment | Rate limiting is process-local. Recheck proxy settings if the hosting path changes. |
 | Errors and search | `Subjects.jsx` shows a blank list on failure, and `Subject.jsx` reports every fetch failure as a missing subject. Earlier requests can overwrite newer search results. |
 | Navigation | All five skill cards reached their detail pages in Chrome. There is no catch-all route. The Support Us footer fragment still lacks a target. |
 | Metadata and previews | PYQ labels still depend on title wording. A recognized preview URL can still be blocked by its host. |

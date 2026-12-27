@@ -159,6 +159,12 @@ test("production client with a separate API origin and disposable MongoDB", asyn
   await button("Logout").click();
   await visible("Admin Login");
   await goto("/year/3");
+  // A nested route must load a real icon, even with the SPA fallback enabled.
+  await page.locator('link[rel~="icon"]').evaluate(async link => {
+    const icon = new Image();
+    icon.src = link.href;
+    await icon.decode();
+  });
   await page.getByPlaceholder("Search subjects...").fill("net");
   await page.getByRole("link", { name: /Test Networks/ }).click();
   await visible("Updated book");
