@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gateData from "./gateData.json";
 
@@ -6,23 +6,26 @@ const { resources, books } = gateData;
 
 export const resourceRoutes = [
   {
-    path: "/resources",
+    path: "/gate/resources",
+    heading: "subject-wise lectures",
     label: "Subjects",
-    description: "Choose a subject for lectures, revision and practice tests. Some sites require sign-in.",
+    description: "Find GATE CSE lectures, revision videos and practice tests by subject, from operating systems to algorithms. Some sites require sign-in.",
     groups: resources.filter(group => group.desc),
   },
   {
-    path: "/resources/practice",
+    path: "/gate/resources/practice",
+    heading: "PYQs and mock tests",
     label: "Practice & PDFs",
     ariaLabel: "Practice and PDFs",
-    description: "Take a mock test, solve past papers or browse question banks.",
+    description: "Practise GATE CSE previous year questions (PYQs) and mock tests. Use the question banks and PDFs to review topics you missed.",
     groups: resources.filter(group => !group.desc),
   },
   {
-    path: "/resources/books",
+    path: "/gate/resources/books",
+    heading: "reference books",
     label: "Books",
     ariaLabel: "Reference books",
-    description: "Check the suggested chapters against your edition. Only the open textbook has a free reading link.",
+    description: "Choose GATE CSE reference books by subject, author and suggested chapters. Check your edition before reading. Only the open textbook has a free link.",
   },
 ];
 
@@ -70,19 +73,19 @@ function renderBook({ code, title, author, edition, chapters, url }) {
 export default function GateCse({ route }) {
   const heading = useRef(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     window.scrollTo(0, 0);
     heading.current.focus({ preventScroll: true });
-  }, []);
+  }, [route.path]);
 
   return (
     <div className="gc-wrap">
       <Link to="/gate" className="gate-back">← Back to GATE</Link>
-      <h1 ref={heading} tabIndex={-1}>GATE CSE <span className="grad">resources</span></h1>
+      <h1 ref={heading} tabIndex={-1}>GATE CSE <span className="grad">{route.heading}</span></h1>
 
       <nav className="gc-nav" aria-label="GATE CSE resources">
         {resourceRoutes.map(({ path, label }) => (
-          <Link key={path} to={`#${path}`} aria-current={path === route.path ? "page" : undefined}>
+          <Link key={path} to={path} aria-current={path === route.path ? "page" : undefined}>
             {label}
           </Link>
         ))}

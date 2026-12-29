@@ -2,6 +2,13 @@
 export const skillPaths = [
     {
         id: "web-development",
+        course: {
+            title: "Foundations",
+            provider: "The Odin Project",
+            href: "https://www.theodinproject.com/paths/foundations/courses/foundations",
+            description: "Learn Git, HTML, CSS and JavaScript with The Odin Project. Build a responsive page and add interactive search to your first website.",
+            project: "Build a notes directory with a card for each subject. Filter cards as a visitor types, then check that it works on a phone and with the keyboard.",
+        },
         icon: "🌐",
         title: "Web Development",
         description: "Learn HTML, CSS, JavaScript, React and build modern websites.",
@@ -26,6 +33,13 @@ export const skillPaths = [
     },
     {
         id: "ai-ml",
+        course: {
+            title: "Machine Learning Crash Course",
+            provider: "Google",
+            href: "https://developers.google.com/machine-learning/crash-course",
+            description: "Study regression, classification and neural networks with Google’s free machine learning lessons. Practise evaluating a model using Python.",
+            project: "Classify iris flowers from petal measurements. Reserve a test set before training and inspect which species your classifier confuses most often.",
+        },
         icon: "🤖",
         title: "AI & Machine Learning",
         description: "Explore Artificial Intelligence, Python, ML and Generative AI.",
@@ -57,9 +71,15 @@ export const skillPaths = [
         ]
     },
 
-
     {
         id: "dsa",
+        course: {
+            title: "Introduction to Algorithms",
+            provider: "MIT OpenCourseWare",
+            href: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+            description: "Study data structures and algorithms with MIT lectures and problem sets. Practise sorting, graph traversal and dynamic programming.",
+            project: "Represent campus buildings as vertices and paths as edges. Use breadth-first search to find a route with the fewest stops and test an unreachable building.",
+        },
         icon: "🧠",
         title: "DSA & Problem Solving",
         description: "Master data structures, algorithms and coding problems.",
@@ -75,9 +95,15 @@ export const skillPaths = [
             },]
     },
 
-
     {
         id: "cybersecurity",
+        course: {
+            title: "CS50’s Introduction to Cybersecurity",
+            provider: "Harvard University",
+            href: "https://cs50.harvard.edu/cybersecurity/",
+            description: "Learn how to protect accounts, devices, data and privacy with Harvard’s CS50 cybersecurity course. Start with everyday security decisions.",
+            project: "Write a checklist for securing a new student laptop. Include automatic updates, backups and account recovery, then explain what each step protects.",
+        },
         icon: "🔐",
         title: "Cybersecurity",
         description: "Understand ethical hacking and digital security.",
@@ -93,20 +119,15 @@ export const skillPaths = [
             },]
     },
 
-
-
-    // {
-    //     id: "cloud-devops",
-    //     icon: "☁️",
-    //     title: "Cloud & DevOps",
-    //     description: "Learn cloud platforms, deployment and automation.",
-    //     tags: ["AWS", "Docker", "Azure", "CI/CD"],
-    //     level: "Intermediate",
-    // },
-
-
     {
         id: "data-science",
+        course: {
+            title: "An Introduction to Statistical Learning",
+            provider: "Statistical Learning",
+            href: "https://www.statlearning.com/online-courses",
+            description: "Explore statistical learning with Python or R. Follow lectures on regression and classification and practise comparing predictions on unseen data.",
+            project: "Use a public weather dataset to predict tomorrow’s temperature. Compare your model with a simple guess that tomorrow will be as warm as today.",
+        },
         icon: "📊",
         title: "Data Science",
         description: "Discover data analytics, Python, SQL and statistics.",

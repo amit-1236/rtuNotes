@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link, useLocation, useNavigationType } from "react-router-dom";
-import { SITE_NAME, SITE_SUFFIX } from "../config";
+import { SITE_NAME } from "../config";
 
 const studyLinks = [
   {
@@ -38,24 +38,22 @@ function Arrow() {
   );
 }
 
-export default function About() {
+export default function About({ embedded = false }) {
+  const Heading = embedded ? "h2" : "h1";
   const heading = useRef(null);
   const { key } = useLocation();
   const navigationType = useNavigationType();
 
   useEffect(() => {
-    const previousTitle = document.title;
-    document.title = `About Us | ${SITE_NAME} ${SITE_SUFFIX}`;
-    if (navigationType !== "POP") heading.current.focus({ preventScroll: true });
-    return () => { document.title = previousTitle; };
-  }, [key, navigationType]);
+    if (!embedded && navigationType !== "POP") heading.current.focus({ preventScroll: true });
+  }, [embedded, key, navigationType]);
 
   return (
     <article className="about-page">
       <header className="about-hero">
         <div>
           <p className="about-label">About us</p>
-          <h1 ref={heading} tabIndex={-1}>Meet your <br /><span className="grad">{SITE_NAME}.</span></h1>
+          <Heading ref={heading} tabIndex={-1}>Meet your <br /><span className="grad">{SITE_NAME}.</span></Heading>
           <p className="about-intro">
             {SITE_NAME} means “big brother” in Hindi. We help engineering students find
             the notes, books and past papers they’d usually ask a senior for.

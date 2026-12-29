@@ -35,7 +35,7 @@ export default function Gate() {
       <Link to="/" className="gate-back">← Back to Home</Link>
       <section className="gate-hero">
         <span className="gate-eyebrow">GATE 2027 · COMPUTER SCIENCE</span>
-        <h1>Make your preparation <span className="grad">count.</span></h1>
+        <h1>GATE CSE 2027 <span className="grad">syllabus &amp; resources</span></h1>
         <p>A clear, subject-wise view of the GATE CS syllabus. Open any subject to explore its topics and map out what to study next.</p>
         <div className="gate-stats">
           <div><strong>10</strong><span>CS subjects</span></div>

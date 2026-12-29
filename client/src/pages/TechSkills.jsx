@@ -1,28 +1,14 @@
 
 import { Link } from "react-router-dom";
 
-const skills = [
-    {
-        title: "Web Development",
-        description: "Learn to build modern websites and powerful web applications.",
-        image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900",
-    },
-    {
-        title: "AI & Machine Learning",
-        description: "Explore Artificial Intelligence, Machine Learning and Generative AI.",
-        image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900",
-    },
-    {
-        title: "DSA & Problem Solving",
-        description: "Master data structures, algorithms and coding challenges.",
-        image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=900",
-    },
-    {
-        title: "Cloud & Cybersecurity",
-        description: "Explore cloud computing, digital security and modern technologies.",
-        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900",
-    },
-];
+import { skillPaths } from "../data/skillsData";
+
+const photos = {
+  "web-development": "1498050108023-c5249f4df085",
+  "ai-ml": "1677442136019-21780ecad995",
+  dsa: "1555949963-ff9fe0c870eb",
+  cybersecurity: "1451187580459-43490279c0fa",
+};
 
 export default function TechSkills() {
     return (
@@ -30,22 +16,21 @@ export default function TechSkills() {
 
             <div className="tech-heading">
                 <h3>LEARN • BUILD • GROW</h3>
-                <h2>Explore Tech Skills 🚀</h2>
+                <h2>Free tech courses</h2>
                 <p>
-                    Discover in-demand technology skills and
-                    start building your future today.
+                    Pick a subject to find a free course and a project you can try.
                 </p>
             </div>
 
             <div className="tech-skills-grid">
 
-                {skills.map((skill) => (
-                    <div className="tech-skill-card" key={skill.title}>
+                {skillPaths.filter(skill => photos[skill.id]).map((skill) => (
+                    <Link className="tech-skill-card" to={`/skills/${skill.id}`} key={skill.id}>
 
                         <div className="tech-skill-image">
                             <img
-                                src={skill.image}
-                                alt={skill.title}
+                                src={`https://images.unsplash.com/photo-${photos[skill.id]}?w=900`}
+                                alt=""
                                 loading="lazy"
                             />
                         </div>
@@ -55,14 +40,14 @@ export default function TechSkills() {
                             <p>{skill.description}</p>
                         </div>
 
-                    </div>
+                    </Link>
                 ))}
 
             </div>
 
             <div className="explore-all-skills">
                 <Link to="/skills" className="explore-skills-btn">
-                    Explore All Skills →
+                    All free courses →
                 </Link>
             </div>
 

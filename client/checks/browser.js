@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -8,6 +8,52 @@ import { build, preview } from "vite";
 import { checkDeployment } from "./deployment.js";
 import { startFixture } from "../../server/checks/fixture.js";
 import Resource from "../../server/src/models/Resource.js";
+
+async function checkSearchPages(origin, outDir, site) {
+  const robots = await (await fetch(origin + "/robots.txt")).text();
+  assert.ok(robots.includes(`Sitemap: ${site}/sitemap.xml`));
+  const xml = await (await fetch(origin + "/sitemap.xml")).text();
+  const urls = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]);
+  assert.equal(urls.length, new Set(urls).size);
+  assert.ok(urls.includes(site + "/subject/3-test-networks"));
+  assert.ok(!xml.includes("2-test-databases"));
+  for (let number = 1; number <= 8; number++) assert.ok(urls.includes(site + "/semester/" + number));
+  for (let year = 1; year <= 4; year++) assert.ok(urls.includes(site + "/year/" + year));
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const url of urls) {
+    const path = new URL(url).pathname;
+    assert.equal(url, site + path);
+    const html = await (await fetch(origin + path)).text();
+    assert.equal(html.match(/<h1[ >]/g)?.length, 1, path);
+    assert.ok(html.includes(`rel="canonical" href="${url}"`), path);
+    assert.ok(html.includes(`property="og:url" content="${url}"`), path);
+    assert.doesNotMatch(html, /noindex/);
+    const title = html.match(/<title[^>]*>([^<]+)<\/title>/)?.[1];
+    const description = html.match(/name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && !titles.has(title), path);
+    assert.ok(description && !descriptions.has(description), path);
+    titles.add(title);
+    descriptions.add(description);
+    const data = JSON.parse(html.match(/type="application\/ld\+json">(.+?)<\/script>/)[1]);
+    if (path === "/") assert.equal(data["@type"], "WebSite");
+    else assert.equal(data.itemListElement.at(-1).item, url);
+    if (path === "/subject/3-test-networks") {
+      assert.match(html, /Unit 2 Networks/);
+      assert.ok(!html.includes("example.invalid/networks"));
+    }
+  }
+  for (const path of ["/admin", "/contact", "/request-notes", "/report-issue"]) {
+    assert.ok(!urls.includes(site + path));
+    assert.match(await (await fetch(origin + path)).text(), /name="robots" content="noindex/);
+  }
+  for (const file of await readdir("public")) {
+    if (/^google[a-z0-9]+\.html$/i.test(file)) {
+      const original = await readFile(join("public", file));
+      assert.ok(original.equals(await readFile(join(outDir, file))), "Verification file must stay intact");
+    }
+  }
+}
 
 test("production client with a separate API origin and disposable MongoDB", async t => {
   const outDir = await mkdtemp(join(tmpdir(), "portal-ui-"));
@@ -18,12 +64,17 @@ test("production client with a separate API origin and disposable MongoDB", asyn
   const origin = `http://127.0.0.1:${site.httpServer.address().port}`;
   const { api, subjects: [subject], credentials } = await startFixture(t, origin);
   process.env.VITE_API_URL = api;
+  process.env.VITE_SITE_URL = "https://portal.example.invalid";
+  const legacy = await Resource.create({
+    subject: subject._id, title: "Unit 2 Networks", url: "https://example.invalid/networks",
+  });
   await build(config);
+  await checkSearchPages(origin, outDir, process.env.VITE_SITE_URL);
   const browser = await chromium.launch(process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
   t.after(() => browser.close());
   await assert.rejects(checkDeployment(browser, "https://wrong.example.invalid", api), /CLIENT_URL/);
-  await checkDeployment(browser, origin, api);
+  await checkDeployment(browser, origin, api, process.env.VITE_SITE_URL);
   const page = await browser.newPage();
   page.setDefaultTimeout(6000);
   const errors = [];
@@ -44,9 +95,35 @@ test("production client with a separate API origin and disposable MongoDB", asyn
       await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, name + ".png") });
     }
   }
-  const legacy = await Resource.create({
-    subject: subject._id, title: "Unit 2 Networks", url: "https://example.invalid/networks",
-  });
+  const canonical = async path => {
+    await page.locator(`link[rel="canonical"][href="${process.env.VITE_SITE_URL + path}"]`).waitFor({ state: "attached" });
+    const link = page.locator('link[rel="canonical"]');
+    assert.equal(await link.getAttribute("href"), process.env.VITE_SITE_URL + path);
+    assert.equal(await page.locator("head title").count(), 1);
+    assert.equal(await page.locator("h1").count(), 1);
+  };
+  await goto("/");
+  await canonical("/");
+  assert.match(await page.title(), /RTU Notes/);
+  await page.locator('main a[href="/skills/ai-ml"]').click();
+  await canonical("/skills/ai-ml");
+  await visible("Machine Learning Crash Course");
+  await layout("ai-ml", 360);
+  await goto("/gate#/resources/practice");
+  await page.waitForURL(origin + "/gate/resources/practice");
+  await canonical("/gate/resources/practice");
+  await page.locator('.gc-nav a[href="/gate/resources/books"]').click();
+  await canonical("/gate/resources/books");
+  await goto("/year/3");
+  await page.locator('a[href="/semester/5"]').click();
+  await canonical("/semester/5");
+  await layout("semester", 360);
+  await layout("semester-desktop", 1280);
+  for (const path of ["/semester/9", "/unknown", "/subject/2-test-databases", "/subject/unknown"]) {
+    await goto(path);
+    await page.locator('meta[name="robots"][content^="noindex"]').waitFor({ state: "attached" });
+    assert.equal(await page.locator('link[rel="canonical"]').count(), 0);
+  }
 
   for (const [path, message] of [
     ["/contact", "Hello <b>admin</b>"],
@@ -168,6 +245,8 @@ test("production client with a separate API origin and disposable MongoDB", asyn
   await page.getByPlaceholder("Search subjects...").fill("net");
   await page.getByRole("link", { name: /Test Networks/ }).click();
   await visible("Updated book");
+  await canonical("/subject/3-test-networks");
+  assert.match(await page.title(), /Test Networks books/);
   await visible("Unit 4");
   assert.equal(await page.locator(".document-card").count(), 1);
   assert.equal(await page.locator(".document-open").getAttribute("href"), "https://example.invalid/book");

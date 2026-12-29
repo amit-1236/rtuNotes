@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { YearCards } from "../components/Years";
 import TechSkills from "./TechSkills";
-import Gate from "./Gate";
 import About from "./About";
 
 const CERTIFICATION_PLATFORMS = [
@@ -30,67 +29,18 @@ const CERTIFICATION_PLATFORMS = [
     desc: "Courses from top universities.",
   },
 ];
-const skillPaths = [
-  {
-    id: "web-development",
-    icon: "🌐",
-    title: "Web Development",
-    description: "Learn HTML, CSS, JavaScript, React and build modern websites.",
-    tags: ["HTML", "CSS", "React", "Node.js"],
-    level: "Beginner to Advanced",
-  },
-  {
-    id: "ai-ml",
-    icon: "🤖",
-    title: "AI & Machine Learning",
-    description: "Explore Artificial Intelligence, Python, ML and Generative AI.",
-    tags: ["Python", "AI", "ML", "GenAI"],
-    level: "Beginner to Advanced",
-  },
-  {
-    id: "dsa",
-    icon: "🧠",
-    title: "DSA & Problem Solving",
-    description: "Master data structures, algorithms and coding problems.",
-    tags: ["Arrays", "Trees", "Graphs", "Algorithms"],
-    level: "All Levels",
-  },
-  {
-    id: "cybersecurity",
-    icon: "🔐",
-    title: "Cybersecurity",
-    description: "Understand ethical hacking and digital security.",
-    tags: ["Networking", "Security", "Linux"],
-    level: "Beginner to Advanced",
-  },
-  {
-    id: "cloud-devops",
-    icon: "☁️",
-    title: "Cloud & DevOps",
-    description: "Learn cloud platforms, deployment and automation.",
-    tags: ["AWS", "Docker", "Azure", "CI/CD"],
-    level: "Intermediate",
-  },
-  {
-    id: "data-science",
-    icon: "📊",
-    title: "Data Science",
-    description: "Discover data analytics, Python, SQL and statistics.",
-    tags: ["Python", "SQL", "Analytics"],
-    level: "Beginner to Advanced",
-  },
-];
+
 export default function Home() {
   return (
     <>
       <section className="hero">
         <h1>
-          Notes, Books & PYQs <br />
-          <span className="grad">for every semester</span>
+          RTU Notes, Books & PYQs <br />
+          <span className="grad">by year and semester</span>
         </h1>
-        <p>Year-wise subjects aur unke saare resources, ek hi jagah.</p>
-        <Link to="/year/3" className="btn">
-          Start Exploring
+        <p>Find B.Tech study materials for Rajasthan Technical University (RTU), Kota. Explore GATE CSE resources and free tech courses.</p>
+        <Link to="/years" className="btn">
+          Browse RTU notes
         </Link>
       </section>
 
@@ -109,10 +59,9 @@ export default function Home() {
         <YearCards />
       </section>
 
-
       <div>
         <h2 className="section-title">GATE <span className="grad">Resources</span></h2>
-        <p className="muted">All resources for GATE CS in one place.</p>
+        <p className="muted">Find <Link className="link" to="/gate/resources">subject lectures</Link>, <Link className="link" to="/gate/resources/practice">PYQs and mock tests</Link> or <Link className="link" to="/gate/resources/books">reference books</Link>.</p>
       </div>
 
       <section className="gate-promo" aria-labelledby="gate-promo-title">
@@ -161,12 +110,9 @@ export default function Home() {
         </div>
       </section>
 
-
-
-
       <TechSkills />
 
-      < About />
+      <About embedded />
 
     </>
   );

@@ -47,7 +47,9 @@ const SOCIAL_LINKS = [
 ];
 
 const QUICK_LINKS = [
-  { label: "Years", to: "/years" },
+  { label: "RTU Notes", to: "/years" },
+  { label: "GATE CSE Resources", to: "/gate" },
+  { label: "Free Courses", to: "/skills" },
   { label: "Contact", to: "/contact" },
   { label: "About Us", to: "/about" },
   { label: "Support Us", href: "#support-us" },

@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { YEARS } from "../config";
-
-const ordinal = ["", "1st", "2nd", "3rd", "4th"];
+import { ordinals } from "../data/semesters";
 
 function GradCapWatermark() {
   return (
@@ -23,8 +22,8 @@ function YearCards() {
         <Link key={y} to={`/year/${y}`} className="card glass">
           <GradCapWatermark />
           <div className="chip">{y}</div>
-          <h3>{ordinal[y]} Year</h3>
-          <p>Access all subjects and notes for {ordinal[y]} Year.</p>
+          <h3>{ordinals[y]} Year</h3>
+          <p>Semesters {2 * y - 1} &amp; {2 * y}</p>
           <span className="link">Explore →</span>
         </Link>
       ))}
@@ -37,13 +36,10 @@ function Years() {
     <>
       <section className="hero">
         <h1>
-          Notes, Books & PYQs <br />
-          <span className="grad">for every semester</span>
+          RTU B.Tech notes <br />
+          <span className="grad">by year and semester</span>
         </h1>
-        <p>Year-wise subjects aur unke saare resources, ek hi jagah.</p>
-        {/* <Link to="/year/3" className="btn">
-          Start Exploring
-        </Link> */}
+        <p>Choose your year to find semester guides, subject notes, books and previous year question papers (PYQs).</p>
       </section>
 
       <YearCards />

@@ -8,9 +8,9 @@ A study portal for engineering students. Choose an academic year, find a subject
 
 ## Features
 
-- **Subject search** — Browse four academic years and filter subjects by name.
+- **RTU notes** — Browse four B.Tech years, follow eight semester revision guides and search subjects by name.
 - **Study materials** — Search within a subject, filter by category, and find notes and books for a specific unit or the whole course.
-- **Exam and career preparation** — Explore the GATE CS syllabus, skill paths, and certification platforms.
+- **Exam and career preparation** — Explore the GATE CS syllabus, lectures, PYQs and books. Find free courses and projects across five tech skills.
 - **Admin portal** — Sign in to add, edit or remove resource links. MongoDB stores the catalog and link metadata. Files stay with their external hosts.
 - **Student support** — Contact messages, material requests and issue reports go to the admin's support inbox in MongoDB. Delivery does not require an email provider.
 
@@ -99,7 +99,7 @@ npm --prefix client run build
 npm --prefix client run preview
 ```
 
-The build produces `client/dist/`. For deployment, configure the frontend host to serve `index.html` for browser routes and forward `/api` to Express. For a separate API origin, set `VITE_API_URL` to the full API base including `/api` before building and set `CLIENT_URL` to the frontend origin. Keep secrets out of client variables.
+The build produces `client/dist/`. Serve each route's generated `index.html` first and rewrite unmatched browser routes to `/app.html`. Forward `/api` to Express for same-origin hosting. For a separate API origin, set `VITE_API_URL` to the full API base including `/api` before building and set `CLIENT_URL` to the frontend origin. Keep secrets out of client variables.
 
 ## Render deployment
 
@@ -128,6 +128,7 @@ Enter these settings in Render's setup prompts. The two example addresses below 
 | API | `CLIENT_URL` | Website address only, e.g. `https://site.example.invalid` |
 | API | `TRUST_PROXY_HOPS` | Start with `0` for setup. Verify the actual [proxy path](https://expressjs.com/en/guide/behind-proxies.html) before opening access. |
 | Static site | `VITE_API_URL` | API address ending in `/api`, e.g. `https://api.example.invalid/api` |
+| Static site | `VITE_SITE_URL` | Optional public HTTPS website origin for a custom domain. Render supplies [`RENDER_EXTERNAL_URL`](https://render.com/docs/environment-variables) for its own domain. |
 
 Render generates `JWT_SECRET` for the API. The Blueprint also sets production mode and Node 22. Everything in the browser build is public. Keep passwords, database URLs and signing keys out of the client, Git and chat.
 
@@ -144,12 +145,20 @@ After [installing the client and Chrome](#verification), run this from the repos
 npm --prefix client run check:deployment -- https://site.example.invalid https://api.example.invalid/api
 ```
 
-The [read-only check](client/checks/deployment.js) tests API health, database readiness, browser permission to submit a form, anonymous inbox denial, the year 3 list and a direct subject page load. It needs at least one year 3 subject. It uses no credentials and submits no data.
+The [read-only check](client/checks/deployment.js) tests API health, database readiness, browser permission to submit a form, anonymous inbox denial, robots and sitemap URLs, canonical HTML on four routes, the year 3 list and a direct subject page load. It needs at least one year 3 subject. It uses no credentials and submits no data.
 
 - **On staging**, sign in at `/admin`, add and edit a test link, open it in a signed-out browser, then remove it. Send a fake message through each form and confirm all three appear in the private inbox.
 - **Check rate limits** on staging. Confirm how many trusted proxies sit between Express and each visitor before setting `TRUST_PROXY_HOPS`. Verify the login and support limits from two separate networks. A limit reached on one should leave the other usable. Keep one API process until counters are shared.
 - **Before launch**, choose an always-on API plan for predictable access. The [free API](https://render.com/docs/free) sleeps after 15 idle minutes and can take about a minute to wake. Arrange [database backups](https://www.mongodb.com/docs/atlas/backup-restore-cluster/), test a restore to a separate database and decide who deletes old support messages and when. The app has no automatic expiry.
 - **For production**, use the tested commit, production credentials and the final URLs. Repeat the read-only check and open representative study links while signed out. Keep the last working release available to redeploy if a check fails.
+
+### 4. Submit the production sitemap
+
+1. Deploy the static site with the API available. Check that the final Render rewrite sends `/*` to `/app.html`. The Blueprint includes this change. If you manage rules manually, update the old `/index.html` fallback once the new build is live.
+2. Run the deployment check above and open `/sitemap.xml` on the production site. Check the host, a semester guide, a GATE resource page and a course. Keep the existing Google verification file in `client/public/`.
+3. In the verified Google Search Console property, open [Sitemaps](https://support.google.com/webmasters/answer/7451001) and submit `sitemap.xml`. Inspect representative URLs after deployment. Submitting a sitemap does not guarantee indexing.
+
+Resource edits appear through the live API. Rebuild the static site after adding materials to new subjects or removing their last files to refresh the prerendered titles and sitemap. If the build reports missing catalog data, check the API and rebuild.
 
 ## Verification
 
@@ -162,7 +171,7 @@ npm --prefix client run build
 npm --prefix client run test:browser
 ```
 
-The first suite stubs database calls. The MongoDB and browser suites start temporary loopback services with synthetic credentials and their own database. They ignore the configured database URI. The first run may download MongoDB, or you can set [`MONGOMS_SYSTEM_BINARY`](https://typegoose.github.io/mongodb-memory-server/docs/api/config-options/) to a compatible local executable. The browser check builds into a temporary directory and uses installed Google Chrome or the Chromium executable specified by `CHROME_PATH`. It exercises the deployment check locally. Only the separate [deployment command](#3-test-before-inviting-students) targets the supplied hosts.
+The first suite stubs database calls. The MongoDB and browser suites start temporary loopback services with synthetic credentials and their own database. They ignore the configured database URI. The first run may download MongoDB, or you can set [`MONGOMS_SYSTEM_BINARY`](https://typegoose.github.io/mongodb-memory-server/docs/api/config-options/) to a compatible local executable. The browser check builds into a temporary directory and uses installed Google Chrome or the Chromium executable specified by `CHROME_PATH`. It exercises the deployment check locally. A standalone client build with an absolute `VITE_API_URL` reads that API's public subject catalog. Leave it unset for an offline build.
 
 Review current dependency advisories separately with `npm --prefix server audit` and `npm --prefix client audit`.
 

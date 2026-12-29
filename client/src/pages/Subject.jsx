@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getSubject } from "../api";
 import { getResourceUnit, UNITS } from "../resources";
+import PageHead from "../components/PageHead";
+import { subjectPage } from "../seo";
+import { ordinals } from "../data/semesters";
 
 const RESOURCE_TABS = [
   { id: "all", label: "All resources", icon: "▦" },
@@ -195,20 +198,68 @@ function OtherResources({ resources }) {
   );
 }
 
-export default function Subject() {
+export default function Subject({ snapshot }) {
   const { slug } = useParams();
-  const [data, setData] = useState(null);
+  const [data, setData] = useState(snapshot?.subject.slug === slug ? snapshot : null);
+  const loadingLinks = data === snapshot;
   const [activeTab, setActiveTab] = useState("all");
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    setData(null);
-    setActiveTab("all");
-    setSearch("");
-    getSubject(slug).then(setData).catch(() => setData({ error: true }));
+    const controller = new AbortController();
+    getSubject(slug, { signal: controller.signal }).then(setData).catch(error => {
+      if (!controller.signal.aborted) setData({ error: true, missing: error.status === 404 });
+    });
+    return () => controller.abort();
   }, [slug]);
 
   const resources = data?.resources || [];
+
+  if (!data) return <><PageHead page={{ title: "RTU subject resources" }} /><p>Loading subject resources...</p></>;
+  if (data.error) {
+    const title = data.missing ? "Subject not found" : "Could not load resources";
+    return (
+      <>
+        <PageHead page={{ title, noindex: data.missing }} />
+        <h1>{title}</h1>
+        <Link className="link" to="/years">Browse RTU years →</Link>
+      </>
+    );
+  }
+
+  return (
+    <article className="subject-page">
+      <PageHead page={subjectPage(data)} />
+      <Link to={`/year/${data.subject.year}`} className="back">← Back to subjects</Link>
+      <header className="subject-heading">
+        <div>
+          <p className="subject-eyebrow">RTU B.Tech · {ordinals[data.subject.year]} year</p>
+          <h1>{data.subject.name} <span>Resources</span></h1>
+          <p className="muted subject-intro">
+            {resources.length ? "Browse available study materials by type or unit." : "Materials are being added. "}
+            {!resources.length && <Link to="/request-notes" className="link">Request notes or PYQs →</Link>}
+          </p>
+        </div>
+        {!loadingLinks && <label className="resource-search">
+          <span aria-hidden="true">⌕</span>
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search resources..." aria-label="Search resources" />
+        </label>}
+      </header>
+
+      {loadingLinks ? (
+        <section className="glass catalog-preview">
+          <h2>Study materials</h2>
+          <ul>{resources.map((item, index) => <li key={index}>{item.title} · {item.type}</li>)}</ul>
+          <p role="status">Loading current links…</p>
+        </section>
+      ) : (
+        <SubjectFiles resources={resources} activeTab={activeTab} setActiveTab={setActiveTab} search={search} />
+      )}
+    </article>
+  );
+}
+
+function SubjectFiles({ resources, activeTab, setActiveTab, search }) {
   const filteredResources = useMemo(() => {
     const query = search.trim().toLowerCase();
     return resources.filter((resource) => {
@@ -218,29 +269,13 @@ export default function Subject() {
     });
   }, [resources, activeTab, search]);
 
-  if (!data) return <p>Loading subject resources...</p>;
-  if (data.error) return <p>Subject not found.</p>;
-
   const resourcesByType = Object.fromEntries(["notes", "book", "pyq", "other"].map((type) => [
     type,
     filteredResources.filter((resource) => getResourceType(resource) === type),
   ]));
 
   return (
-    <main className="subject-page">
-      <Link to={`/year/${data.subject.year}`} className="back">← Back to subjects</Link>
-      <header className="subject-heading">
-        <div>
-          <p className="subject-eyebrow">Subject resources</p>
-          <h1>{data.subject.name} <span>Resources</span></h1>
-          <p className="muted subject-intro">Browse notes, books, and previous year papers for this subject.</p>
-        </div>
-        <label className="resource-search">
-          <span aria-hidden="true">⌕</span>
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search resources..." aria-label="Search resources" />
-        </label>
-      </header>
-
+    <>
       <nav className="subject-resource-tabs" aria-label="Resource categories" role="tablist">
         {RESOURCE_TABS.map((tab) => {
           const count = tab.id === "all"
@@ -285,6 +320,6 @@ export default function Subject() {
           <OtherResources resources={filteredResources} />
         </section>
       )}
-    </main>
+    </>
   );
 }

@@ -1,10 +1,6 @@
-import { useLayoutEffect, useRef } from "react";
-import { Link, matchRoutes, useLocation } from "react-router-dom";
-import GateCse, { resourceRoutes } from "../components/GateCse/GateCse";
+import { Link } from "react-router-dom";
 
 const GATE_RESOURCES = [
-
-
     {
         name: "NPTEL GATE Preparation",
         href: "https://gate.nptel.ac.in/",
@@ -23,8 +19,6 @@ const GATE_RESOURCES = [
         logo: "/logos/youtube.svg",
         desc: "Free subject-wise GATE video lectures and preparation guidance.",
     },
-
-
 ];
 const STUDY_RESOURCES = [
     {
@@ -68,33 +62,14 @@ const STUDY_RESOURCES = [
 
 export default function GateResource() {
 
-    const { hash } = useLocation();
-    const route = matchRoutes(resourceRoutes, hash.slice(1))?.[0].route;
-    const exploreLink = useRef(null);
-    const wasOpen = useRef(false);
-
-    useLayoutEffect(() => {
-        if (!route && wasOpen.current) {
-            exploreLink.current.focus({ preventScroll: true });
-            exploreLink.current.scrollIntoView({ block: "center" });
-        }
-        wasOpen.current = Boolean(route);
-    }, [route]);
-
-    if (route) return <GateCse route={route} />;
-
     return (
         <>
             <section className="gc-promo" aria-labelledby="gc-promo-title">
-
-
-
-
                 <div>
                     <h2 id="gc-promo-title">GATE CSE  study resources </h2>
                     <p>Find lectures by subject, practise with past papers and see which textbook chapters to read.</p>
                 </div>
-                <Link ref={exploreLink} className="btn" to="#/resources">
+                <Link className="btn" to="/gate/resources">
                     Explore resources <span aria-hidden="true">→</span>
                 </Link>
             </section>
@@ -146,8 +121,6 @@ const PreparationLinks = () => {
                     ))}
                 </div>
             </div>
-
-
             <section style={{ marginTop: "100px" }}>
                 <h2 style={{ textAlign: "center", marginBottom: "40px" }}>
                     Community & Study Resources

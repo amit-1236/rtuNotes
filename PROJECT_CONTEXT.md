@@ -13,7 +13,7 @@ The repository has two independent npm packages. Both use JavaScript ES modules.
 | `client/` | React and React DOM 18.3.1, React Router DOM 7.18.8, Vite 6.4.6, React plugin 4.7.0 | `index.html` loads `src/main.jsx`, which mounts `BrowserRouter` and imports `src/index.css`. |
 | `server/` | Express 4.22.3, express-rate-limit 8.7.6, Mongoose 9.13.6, MongoDB driver 7.9.1, jsonwebtoken 9.0.3, cors 2.8.6, dotenv 16.6.1 | `src/index.js` sets up CORS, JSON parsing and routers. `src/config/db.js` connects to MongoDB before the HTTP listener starts. |
 
-The browser uses `client/src/api.js` for JSON requests. `client/src/config.js` defaults to the relative base `/api`. In development, Vite proxies that path to the local API on port 5000. Express serves API routes only. The [Render Blueprint](render.yaml) defines separate static and API services with a browser route rewrite to `index.html`. The client uses `VITE_API_URL` for all API calls, including support. See [deployment setup](README.md#render-deployment) for origin and proxy requirements.
+The browser uses `client/src/api.js` for JSON requests. `client/src/config.js` defaults to the relative base `/api`. In development, Vite proxies that path to the local API on port 5000. Express serves API routes only. The [Render Blueprint](render.yaml) defines separate static and API services. Generated pages take priority over the fallback rewrite to `/app.html`. The client uses `VITE_API_URL` for all API calls, including support. See [deployment setup](README.md#render-deployment) for origin and proxy requirements.
 
 ## Client routes
 
@@ -23,17 +23,27 @@ The [HTML entry point](client/index.html) links every route to [`/favicon.svg`](
 
 | Path | Component | Behavior and data source |
 | --- | --- | --- |
-| `/` | `Home.jsx` | Start Exploring opens year 3. The page reuses `YearCards`, promotes GATE, links to four certification platforms with logos from `client/public/logos/`, and renders four `TechSkills` previews. |
+| `/` | `Home.jsx` | Browse RTU notes opens `/years`. The page links directly to each year, GATE sections, four certification platforms and four course previews. The embedded About section uses a secondary heading. |
 | `/about` | `About.jsx` | Public About Us page linked from the header and footer. Explains the name and purpose of the project and links to `/years`, `/gate` and `/skills`. It uses a local illustration and needs no API calls. |
 | `/contact`, `/request-notes`, `/report-issue` | `components/SupportForm.jsx` | Sends a contact message, material request or issue report to the support API. Reports can prefill a resource ID and URL from the query string. Drafts survive failed submissions. |
-| `/Years` | `components/Years.jsx` | Renders cards for years 1–4 from client configuration. Links using lowercase `/years` also match. |
-| `/year/:year` | `Subjects.jsx` | Fetches on year or search text changes. Subject cards link by slug. |
+| `/years` | `components/Years.jsx` | Cards for years 1–4 show semester pairs. The router also accepts `/Years`. |
+| `/year/:year` | `Subjects.jsx` | Links to two semester guides and searches the year's subjects. Ignores obsolete responses. Subject cards link by slug. |
+| `/semester/:number` | `Semester.jsx` | Eight guides in [semesters.js](client/src/data/semesters.js) include a worked example, selected subject links and a syllabus reference. They cover first-year groups and CSE topics. They do not assign semesters to database records. |
 | `/subject/:slug` | `Subject.jsx` | Fetches a subject and its resources together. Search and category selection then run locally. |
 | `/admin` | `Admin.jsx` | After login, the Resources view resolves subject IDs to slugs for reads and refreshes after adding, editing or deleting a link. Cancel reloads the list. Changing subject or year resets editing. The support inbox filters private submissions by type. |
-| `/skills` | `AllSkills.jsx` | Five static skill cards with tags and levels. Detail links use `/skills/:skillId` and `SkillDetail.jsx` looks up the selected path in `skillsData.js`. |
+| `/skills`, `/skills/:skillId` | `AllSkills.jsx`, `SkillDetail.jsx` | Five skill paths in `skillsData.js`. Each has a direct free course link, a project idea and separate community resources. |
 | `/gate` | `Gate.jsx` | Static GATE 2027 CS page with a collapsed “See full syllabus” accordion containing ten numbered sections plus General Aptitude, expandable topic lists and a source link. |
+| `/gate/resources`, `/gate/resources/practice`, `/gate/resources/books` | `GateCse.jsx` | Lectures, practice papers and reference books have direct URLs. The router redirects the corresponding legacy `/gate#/resources` links. |
 
 Skills, certification links and GATE topics are defined in the client. They are independent of the MongoDB catalog and require manual content updates.
+
+### Search visibility
+
+[seo.js](client/src/seo.js) and [PageHead.jsx](client/src/components/PageHead.jsx) supply the same metadata for static HTML and browser navigation. Public pages have canonical URLs, descriptions, social previews and JSON-LD for the site or breadcrumb trail. Admin and support forms use `noindex`. Unknown routes, missing subjects and subjects with no resources also receive `noindex` in the browser.
+
+The [Vite build](client/vite.config.js) runs [prerender.jsx](client/src/prerender.jsx) to write route HTML, `robots.txt` and `sitemap.xml`. The canonical origin comes from `VITE_SITE_URL`, then Render's public URL, then local preview on port 4173. With an absolute API base the build reads public subjects and their resources, three detail requests at a time with a shared 90-second deadline. Only populated subjects enter the sitemap. The initial catalog includes names, slugs, years, material titles and types. Document URLs and admin data stay out of the generated catalog. The browser fetches current resources on each subject visit.
+
+With a relative API base or an unavailable catalog the build still publishes the static guides, skills and GATE pages. Rebuild after catalog changes to refresh static content. See [sitemap submission](README.md#4-submit-the-production-sitemap).
 
 ### About Us illustration
 

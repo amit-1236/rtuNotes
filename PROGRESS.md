@@ -1,5 +1,15 @@
 # Project progress
 
+## 2026-12-29 RTU, GATE and free course search pages
+
+Working-tree changes after `ec33647`. Added eight RTU semester guides linked from the four years, separate GATE lectures, practice and book URLs, and direct free courses with projects for all five skill paths. The guides cover selected first-year and CSE topics. Branch, batch and elective assignments still need the student's own scheme. No database records were changed.
+
+The client now builds public HTML with unique metadata, JSON-LD, a sitemap and robots file. The owner reported verifying the site in Google Search Console. The verification HTML matched byte for byte in both builds. The offline build produced 25 public pages. A temporary build using the public Render API read-only produced 27, including Operating System and Compiler Design. Both sets had distinct titles and descriptions, one main heading per page and matching structured URLs. The build omits empty subjects from the sitemap.
+
+The client build, Chrome suite, seven isolated security tests and disposable MongoDB suite passed. Chrome covered head changes, old GATE links, excluded pages, support forms and admin resource editing. Checked the 25 static routes in development at 360 px dark and 1280 px light with local catalog responses. Semester links matched the seeded slugs and there was no horizontal overflow. The checks did not open external documents or test course enrolment.
+
+Next, deploy the frontend, confirm the `/*` rewrite to `/app.html`, run the [deployment check](README.md#3-test-before-inviting-students) against the live services and [submit the sitemap](README.md#4-submit-the-production-sitemap). The change has not been deployed. Hosted routing and Google indexing remain unverified. Rebuild after adding materials to new subjects to refresh sitemap coverage.
+
 ## 2026-12-27 Browser tab icon
 
 Added the [orange book favicon](client/public/favicon.svg) to the client entry HTML in the working tree after `a17ad26`. The production build and Chrome suite passed, including decoding the favicon from `/year/3`. In development, Chrome loaded the SVG on `/`, `/about`, `/years` and `/skills/ai-ml`. Checked its appearance at 16, 24, 32, 48 and 96 px on light and dark backgrounds.

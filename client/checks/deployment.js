@@ -10,7 +10,7 @@ function publicUrl(value, path) {
   return url.origin + (path === "/" ? "" : path);
 }
 
-export async function checkDeployment(browser, site, api) {
+export async function checkDeployment(browser, site, api, canonicalSite = site) {
   for (const path of ["/health", "/ready"]) {
     const response = await fetch(api + path, {
       redirect: "error", signal: AbortSignal.timeout(90000),
@@ -38,6 +38,26 @@ export async function checkDeployment(browser, site, api) {
   await inbox.body?.cancel();
   if (inbox.status !== 401) throw new Error("Expected HTTP 401 for anonymous inbox access.");
 
+  const readPublic = async path => {
+    const response = await fetch(site + path, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok || response.url.replace(/\/$/, "") !== site + path) {
+      throw new Error(`Check the static site response for ${path}.`);
+    }
+    return response.text();
+  };
+  const robots = await readPublic("/robots.txt");
+  const sitemap = await readPublic("/sitemap.xml");
+  if (!robots.includes(`Sitemap: ${canonicalSite}/sitemap.xml`)) {
+    throw new Error("Check the sitemap origin in robots.txt and the frontend site URL.");
+  }
+  for (const path of ["/year/3", "/semester/5", "/gate/resources", "/skills/ai-ml"]) {
+    const url = canonicalSite + path;
+    const html = await readPublic(path);
+    if (!sitemap.includes(`<loc>${url}</loc>`) || !html.includes(`rel="canonical" href="${url}"`)) {
+      throw new Error(`Check the sitemap and static HTML for ${path} before requesting indexing.`);
+    }
+  }
+
   const page = await browser.newPage({ serviceWorkers: "block" });
   try {
     page.setDefaultTimeout(15000);
@@ -55,8 +75,8 @@ export async function checkDeployment(browser, site, api) {
     });
     const load = async path => {
       const response = await page.goto(site + path);
-      if (response?.status() !== 200 || page.url() !== site + path) {
-        throw new Error("Check the static site's rewrite to /index.html for nested pages.");
+      if (response?.status() !== 200 || page.url().replace(/\/$/, "") !== site + path) {
+        throw new Error("Check the static site's generated pages and fallback rewrite to /app.html.");
       }
     };
     await load("/year/3");
@@ -66,7 +86,7 @@ export async function checkDeployment(browser, site, api) {
       throw new Error("No year 3 subject loaded. Check the catalog, CLIENT_URL and VITE_API_URL.");
     }
     await load(path);
-    await page.locator(".subject-heading h1").waitFor().catch(() => {
+    await page.locator(".subject-heading .resource-search").waitFor().catch(() => {
       throw new Error("Subject did not load directly. Check the site rewrite and API detail route.");
     });
   } finally {
@@ -82,7 +102,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     browser = await chromium.launch(process.env.CHROME_PATH
       ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
     await checkDeployment(browser, site, api);
-    console.log("Passed health, readiness, support preflight, anonymous inbox denial, year 3 and direct subject loading.");
+    console.log("Passed API checks, sitemap, canonical HTML, year 3 and direct subject loading.");
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

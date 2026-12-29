@@ -238,7 +238,7 @@ a {
     background: var(--primary);
 }
 
-.about-hero h1 {
+.about-hero :is(h1, h2) {
     margin: 18px 0 22px;
     font-size: clamp(2.8rem, 5.6vw, 4.6rem);
     font-weight: 800;
@@ -332,7 +332,7 @@ a {
     }
 
     .about-hero { text-align: center; padding-top: 12px; }
-    .about-hero h1 { font-size: clamp(2.55rem, 11vw, 3.8rem); }
+    .about-hero :is(h1, h2) { font-size: clamp(2.55rem, 11vw, 3.8rem); }
     .about-label { justify-content: center; }
     .about-label::before { display: none; }
     .about-intro { margin-inline: auto; font-size: 1rem; }
@@ -340,13 +340,6 @@ a {
     .about-links a { gap: 12px; font-size: .85rem; }
     .about-links strong { font-size: 1rem; }
     .about-icon { padding: 9px; }
-}
-
-/* GateResource sits inside the existing syllabus. Only swap its surrounding
-   content while a resource route is active, keeping the shared page shell. */
-.gate-page:has(> .gate-syllabus > .gc-wrap)> :is(.gate-back, .gate-hero),
-.gate-syllabus:has(> .gc-wrap)> :is(.section-head, .gate-syllabus-toggle, .gate-source) {
-    display: none;
 }
 
 .gc-promo {
@@ -1070,6 +1063,71 @@ p.muted+.grid {
     color: #ff7ac0;
     padding: 3px 10px;
     border-radius: 99px
+}
+
+.semester-page > h1 {
+    margin: 8px 0 14px;
+    line-height: 1.25;
+}
+
+.catalog-preview {
+    padding: 24px;
+    overflow-wrap: anywhere;
+}
+
+.catalog-preview ul {
+    padding-left: 20px;
+    margin: 16px 0;
+    line-height: 1.8;
+}
+
+.study-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: 28px;
+    padding: clamp(18px, 4vw, 36px);
+    margin: 26px 0 32px;
+    line-height: 1.65;
+}
+
+.study-panel h2 {
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+
+.study-panel div > .link {
+    display: block;
+    padding: 6px 0;
+}
+
+.study-panel .muted {
+    margin-top: 10px;
+}
+
+.semester-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 36px;
+}
+
+.semester-links a {
+    flex: 1 1 auto;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+}
+
+.semester-links span {
+    display: block;
+    margin-top: 4px;
+}
+
+.semester-links a:is(:hover, [aria-current]) {
+    border-color: var(--primary);
+    color: var(--primary);
 }
 
 .head-row {
@@ -2005,7 +2063,7 @@ select option {
     letter-spacing: 2px;
 }
 
-.section-heading h2 {
+.section-heading :is(h1, h2) {
     font-size: clamp(26px, 4vw, 38px);
     margin: 12px 0;
 }

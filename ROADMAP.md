@@ -13,7 +13,7 @@ These are proposed priorities based on the [reviewed issues](PROGRESS.md). They 
 
 | Work | Done when |
 | --- | --- |
-| Improve student search and navigation | Distinguish loading, no matches, missing subjects and request failures. Keep the latest search result when responses arrive out of order. Add an unknown-route view with a way home. |
+| Verify search visibility after deployment | Check production sitemap and canonical HTML, submit the sitemap in Search Console and review representative RTU, GATE and course URLs after Google crawls them. |
 | Resolve remaining placeholder links | Give the Support Us footer link and the generic GitHub link real destinations or hide them. Verify both from home and nested pages. |
 | Check accessibility and mobile use | Use one main landmark, labeled controls and keyboard-operable category tabs with associated panels. Check focus, the PYQ table and document cards on narrow screens. |
 
@@ -21,7 +21,7 @@ These are proposed priorities based on the [reviewed issues](PROGRESS.md). They 
 
 - **Clarify resource metadata.** Unassigned/all-unit notes and books (`unit: null`) and legacy single-unit title fallbacks are now supported; decide whether to store PYQ paper year and exam type explicitly and test both old and new data.
 - **Make catalog changes safer.** Preview added, renamed and retired slugs before seeding. Demonstrate that a rename preserves resource associations.
-- **Consolidate static content.** Remove unused skill data and imports, reconcile shared skill descriptions, and review overlapping CSS rules. Check the GATE text and source link together when changing the exam year.
+- **Review static content.** Check semester suggestions against each new RTU scheme, verify course availability and update the GATE text and source together when changing the exam year.
 - **Verify external resources.** Check representative Drive, PDF and ordinary links, including files that refuse embedding. Keep an accessible way to open each original link and avoid promising a download the site cannot control.
 
 ## Deferred content updates

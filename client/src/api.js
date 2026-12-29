@@ -15,13 +15,16 @@ async function req(path, { admin = false, ...opts } = {}) {
     window.dispatchEvent(new Event("admin-session-ended"));
   }
   if (!res.ok || data === null) {
-    throw new Error(data?.message || "The server could not complete the request. Please try again.");
+    const error = new Error(data?.message || "The server could not complete the request. Please try again.");
+    error.status = res.status;
+    throw error;
   }
   return data;
 }
 
-export const getSubjects = (year, q = "") => req(`/subjects?year=${year}&q=${encodeURIComponent(q)}`);
-export const getSubject = (slug) => req(`/subjects/${encodeURIComponent(slug)}`);
+export const getSubjects = (year, q = "", options) =>
+  req(year ? `/subjects?year=${year}&q=${encodeURIComponent(q)}` : "/subjects", options);
+export const getSubject = (slug, options) => req(`/subjects/${encodeURIComponent(slug)}`, options);
 export const login = (body) => req("/auth/login", { method: "POST", body: JSON.stringify(body) });
 export const checkSession = () => req("/auth/session", { admin: true });
 export const addResource = (body) => req("/resources", { admin: true, method: "POST", body: JSON.stringify(body) });
